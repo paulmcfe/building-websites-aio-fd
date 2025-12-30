@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Catering Quote</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 20rem;
+            margin-bottom: 1rem;
+        }
+
+        fieldset {
+            margin: 1rem 0.25rem;
+        }
+
+        fieldset input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        fieldset label::after {
+            content: "\A";
+            white-space: pre;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="/catering" method="POST">
+        <h3>Contact Information</h3>
+
+        <label for="contact-name">Your Name:</label>
+        <input type="text" id="contact-name" name="name" required>
+
+        <label for="contact-email">Email:</label>
+        <input type="email" id="contact-email" name="email" required>
+
+        <label for="contact-phone">Phone:</label>
+        <input type="tel" id="contact-phone" name="phone" placeholder="555-123-4567">
+
+        <h3>Event Details</h3>
+
+        <label for="event-date">Event Date:</label>
+        <input type="date" id="event-date" name="date" required>
+
+        <label for="guest-count">Number of Guests:</label>
+        <input type="number" id="guest-count" name="guests" min="10" max="500" required>
+
+        <h3>Donuts</h3>
+
+        <label for="donut-choice">Choose a Donut:</label>
+        <select id="donut-choice" name="donut" required>
+            <option value="">-- Please choose --</option>
+            <option value="cosmic-cruller">Cosmic Cruller</option>
+            <option value="rocket-red-velvet">Rocket Red Velvet</option>
+            <option value="galaxy-glazed">Galaxy Glazed</option>
+            <option value="meteor-munchkin">Meteor Munchkin</option>
+            <option value="nebula-nutella">Nebula Nutella</option>
+        </select>
+
+        <fieldset>
+            <legend>Dietary Restrictions:</legend>
+
+            <input type="checkbox" id="vegan" name="dietary" value="vegan">
+            <label for="vegan">Vegan Options Needed</label>
+
+            <input type="checkbox" id="gluten-free" name="dietary" value="gluten-free">
+            <label for="gluten-free">Gluten-Free Options Needed</label>
+
+            <input type="checkbox" id="nut-free" name="dietary" value="nut-free">
+            <label for="nut-free">Nut-Free Options Needed</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Delivery or Pickup?</legend>
+
+            <input type="radio" id="courier-delivery" name="fulfillment" value="courier" checked>
+            <label for="courier-delivery">Courier delivery</label>
+
+            <input type="radio" id="drone-delivery" name="fulfillment" value="drone">
+            <label for="drone-delivery">Drone delivery</label>
+
+            <input type="radio" id="pickup" name="fulfillment" value="pickup">
+            <label for="pickup">In-store pickup</label>
+        </fieldset>
+
+
+        <button type="submit">Request Quote</button>
+    </form>
+
+    <div id="output"></div>
+
+    <script>
+        // The form's action value doesn't exist, so use JavaScript to intercept the form submission
+        document.querySelector('form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('output').textContent = 'Thank you for requesting a catering quote!';
+        });
+    </script>
+
+</body>
+
+</html>
