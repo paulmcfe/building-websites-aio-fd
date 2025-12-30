@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Catering Quote</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 20rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="/catering" method="POST">
+        <h3>Contact Information</h3>
+
+        <label for="contact-name">Your Name:</label>
+        <input type="text" id="contact-name" name="name" required>
+
+        <label for="contact-email">Email:</label>
+        <input type="email" id="contact-email" name="email" required>
+
+        <label for="contact-phone">Phone:</label>
+        <input type="tel" id="contact-phone" name="phone" placeholder="555-123-4567">
+
+        <h3>Event Details</h3>
+
+        <label for="event-date">Event Date:</label>
+        <input type="date" id="event-date" name="date" required>
+
+        <label for="guest-count">Number of Guests:</label>
+        <input type="number" id="guest-count" name="guests" min="10" max="500" required>
+
+        <button type="submit">Request Quote</button>
+    </form>
+
+    <div id="output"></div>
+
+    <script>
+        // The form's action value doesn't exist, so use JavaScript to intercept the form submission
+        document.querySelector('form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('output').textContent = 'Thank you for requesting a catering quote!';
+        });
+    </script>
+
+</body>
+
+</html>
