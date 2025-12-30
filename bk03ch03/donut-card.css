@@ -1,0 +1,65 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: navy;
+    --color-accent: orangered;
+    --color-text: darkslategray;
+    --color-text-light: gray;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: whitesmoke;
+    padding: 32px;
+}
+
+.donut-card {
+    background-color: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    max-width: 300px;
+}
+
+.donut-card img {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.donut-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--color-primary);
+    margin: 16px 0 8px 0;
+}
+
+.donut-card p {
+    color: var(--color-text-light);
+    line-height: 1.5;
+}
+
+.donut-card .price {
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.button {
+    display: block;
+    background-color: var(--color-accent);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: var(--radius);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+}
+
+.button:hover {
+    background-color: darkred;
+}
