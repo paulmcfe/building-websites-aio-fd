@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validating a Form</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 20rem;
+            margin-bottom: 1rem;
+        }
+
+        fieldset {
+            margin: 1rem 0.25rem;
+        }
+
+        fieldset input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        fieldset label::after {
+            content: "\A";
+            white-space: pre;
+        }
+    </style>
+</head>
+
+<body>
+    <form>
+        <label for="username">Username (3-15 characters):</label>
+        <input type="text" id="username" name="username" minlength="3" maxlength="15" required>
+
+        <label for="age">Age (must be 13 or older):</label>
+        <input type="number" id="age" name="age" min="13" max="120" required>
+
+        <label for="phone">Phone (format: 555-123-4567):</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="555-123-4567"
+            required>
+
+        <button type="submit">Submit</button>
+    </form>
+    <div id="output"></div>
+
+    <script>
+        // The form's action value doesn't exist, so use JavaScript to intercept the form submission
+        document.querySelector('form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('output').textContent = 'Thank you for submitting your info!';
+        });
+    </script>
+
+</body>
+
+</html>
