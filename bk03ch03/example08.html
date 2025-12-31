@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combining selectors: Element.class selectors</title>
+    <style>
+        p.intro {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <p class="intro">This paragraph has the <code>intro</code> class.</p>
+    <p>This paragraph doesn't have the <code>intro</code> class.</p>
+    <div class="intro">This <code>div</code> has the <code>intro</code> class, but because it's not a <code>p</code>
+        element, it doesn't get styled.</div>
+</body>
+
+</html>

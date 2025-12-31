@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding the cascade and specificity</title>
+    <style>
+        p {
+            color: black;
+        }
+
+        .highlight {
+            color: blue;
+        }
+
+        #special {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <p>I'm black.</p>
+    <p class="highlight">I'm blue.</p>
+    <p class="highlight" id="special">I'm red!</p>
+</body>
+
+</html>
