@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color values in CSS: Transparency</title>
+    <style>
+        body {
+            margin: 1rem;
+            max-width: 40rem;
+        }
+
+        section {
+            padding: 0 1rem 0.5rem 1rem;
+        }
+
+        .shadowed {
+            border: 1px solid hsl(220 9% 46%);
+            box-shadow: 8px 8px 5px hsl(220 9% 46% / 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <section class="shadowed">
+        <h2>Drop Shadows</h2>
+        <p>
+            To add a drop shadow to a box, apply the <code>box-shadow: x y blur color</code> property, where
+            <code>x</code>
+            is the
+            horizontal offset of the shadow, <code>y</code> is the vertical offset of the shadow, <code>blur</code> is
+            the
+            amount the shadow is
+            blurred, and <code>color</code> is the shadow color. For example:
+        </p>
+        <pre>
+.shadowed {
+    box-shadow: 8px 8px 5px hsl(220 9% 46% / 0.5)
+}</pre>
+    </section>
+</body>
+
+</html>
