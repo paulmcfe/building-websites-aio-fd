@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering - Orbital Donuts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <img src="/images/orbital-donuts-logo.webp" alt="Orbital Donuts logo" height="35" width="103">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order.html">Your Order</a></li>
+                <li><a href="location.html">Location</a></li>
+                <li><a href="catering.html">Catering</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero hero-catering">
+        <div class="hero-content">
+            <h1>Catering Services</h1>
+        </div>
+    </section>
+
+    <main>
+        <p>Make your next event truly out of this world with Orbital Donuts catering! Whether it's a corporate meeting, wedding, birthday party, or any special occasion, our fresh, handmade donuts will be the highlight of your gathering.</p>
+
+        <section>
+            <h3>Why Choose Orbital Donuts for Your Event?</h3>
+            <ul>
+                <li>All donuts made fresh the morning of your event</li>
+                <li>Wide variety of flavors including vegan and gluten-free options</li>
+                <li>Beautiful presentation with our signature space-themed displays</li>
+                <li>Flexible delivery or pickup options</li>
+                <li>Accommodations for dietary restrictions and allergies</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Catering Packages</h3>
+
+            <article>
+                <h4>The Meteor Shower</h4>
+                <p><strong>2 dozen donuts</strong> - Perfect for small meetings or gatherings</p>
+                <p>Choose up to 4 different flavors from our menu</p>
+                <p><strong>Starting at $65</strong></p>
+            </article>
+
+            <article>
+                <h4>The Galaxy Express</h4>
+                <p><strong>5 dozen donuts</strong> - Great for medium-sized events</p>
+                <p>Choose up to 6 different flavors from our menu</p>
+                <p>Includes donut display stand</p>
+                <p><strong>Starting at $150</strong></p>
+            </article>
+
+            <article>
+                <h4>The Cosmic Celebration</h4>
+                <p><strong>10 dozen donuts</strong> - Perfect for large parties and corporate events</p>
+                <p>Choose up to 8 different flavors from our menu</p>
+                <p>Includes premium display setup with space-themed decorations</p>
+                <p><strong>Starting at $280</strong></p>
+            </article>
+
+            <article>
+                <h4>Custom Orders</h4>
+                <p>Need more than 10 dozen? Want a custom flavor? Planning a donut wall for your wedding? We can make it happen! Contact us for a personalized quote.</p>
+            </article>
+        </section>
+
+        <section>
+            <h3>Add-Ons</h3>
+            <ul>
+                <li><strong>Coffee Service:</strong> Locally roasted coffee, cups, cream, and sugar - $25 serves 20 people</li>
+                <li><strong>Juice & Milk:</strong> Orange juice and whole milk - $20 serves 20 people</li>
+                <li><strong>Custom Donut Toppers:</strong> Personalized toppers with your message or logo - $15</li>
+                <li><strong>Premium Display:</strong> Multi-tier display stand with lights - $30 rental</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Delivery & Setup</h3>
+            <p><strong>Delivery:</strong> Available within 15 miles of our Springfield location. Delivery and setup fees start at $25 depending on distance and event size.</p>
+            <p><strong>Pickup:</strong> Free! Pick up your order at our shop. We'll have everything boxed and ready to go at your scheduled time.</p>
+            <p><strong>Timing:</strong> We recommend placing catering orders at least 1 week in advance. For events requiring more than 15 dozen donuts or during busy seasons, please order 2-3 weeks ahead.</p>
+        </section>
+
+        <section>
+            <h3>Dietary Accommodations</h3>
+            <p>We're happy to accommodate various dietary needs:</p>
+            <ul>
+                <li>Vegan donuts available</li>
+                <li>Gluten-free donuts available</li>
+                <li>Nut-free options (please note our kitchen does process nuts)</li>
+                <li>Sugar-free options available with advance notice</li>
+            </ul>
+            <p><em>Please let us know about any severe allergies when placing your order so we can take extra precautions.</em></p>
+        </section>
+
+        <section>
+            <h3>Request a Catering Quote</h3>
+            <p>Ready to make your event amazing? Fill out the form below and we'll get back to you within 24 hours with a personalized quote!</p>
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <fieldset>
+                    <legend>Contact Information</legend>
+
+                    <label for="contact-name">Your Name:</label>
+                    <input type="text" id="contact-name" name="name" required>
+
+                    <label for="contact-email">Email:</label>
+                    <input type="email" id="contact-email" name="email" required>
+
+                    <label for="contact-phone">Phone:</label>
+                    <input type="tel" id="contact-phone" name="phone" placeholder="555-123-4567">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Event Details</legend>
+
+                    <label for="event-date">Event Date:</label>
+                    <input type="date" id="event-date" name="date" required>
+
+                    <label for="event-type">Event Type:</label>
+                    <select id="event-type" name="event-type" required>
+                        <option value="">-- Please choose --</option>
+                        <option value="corporate">Corporate Meeting</option>
+                        <option value="wedding">Wedding</option>
+                        <option value="birthday">Birthday Party</option>
+                        <option value="graduation">Graduation</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="guest-count">Number of Guests:</label>
+                    <input type="number" id="guest-count" name="guests" min="10" max="500" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Package Selection</legend>
+
+                    <input type="radio" id="meteor-shower" name="package" value="meteor-shower" checked>
+                    <label for="meteor-shower">The Meteor Shower (2 dozen) - $65</label>
+
+                    <input type="radio" id="galaxy-express" name="package" value="galaxy-express">
+                    <label for="galaxy-express">The Galaxy Express (5 dozen) - $150</label>
+
+                    <input type="radio" id="cosmic-celebration" name="package" value="cosmic-celebration">
+                    <label for="cosmic-celebration">The Cosmic Celebration (10 dozen) - $280</label>
+
+                    <input type="radio" id="custom" name="package" value="custom">
+                    <label for="custom">Custom Order (describe below)</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Dietary Restrictions</legend>
+
+                    <input type="checkbox" id="vegan" name="dietary" value="vegan">
+                    <label for="vegan">Vegan Options Needed</label>
+
+                    <input type="checkbox" id="gluten-free" name="dietary" value="gluten-free">
+                    <label for="gluten-free">Gluten-Free Options Needed</label>
+
+                    <input type="checkbox" id="nut-free" name="dietary" value="nut-free">
+                    <label for="nut-free">Nut-Free Options Needed</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Delivery or Pickup?</legend>
+
+                    <input type="radio" id="delivery" name="fulfillment" value="delivery" checked>
+                    <label for="delivery">Delivery (fee varies by distance)</label>
+
+                    <input type="radio" id="pickup" name="fulfillment" value="pickup">
+                    <label for="pickup">In-store Pickup (free)</label>
+                </fieldset>
+
+                <label for="special-requests">Special Requests:</label>
+                <textarea id="special-requests" name="special-requests" rows="5"></textarea>
+
+                <!-- Honeypot field to prevent spam -->
+                <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+                <button type="submit" disabled>Request Quote</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Questions?</h3>
+            <p>Call us at (317) 555-3145 or <a href="contact.html">send us a message</a>. We're happy to help you plan the perfect donut experience for your event!</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <h3>Contact Us</h3>
+            <div>(317) 555-3145</div>
+            <div>123 Space Street, Springfield, 98101</div>
+            <div><a href="contact.html">Send us a message</a></div>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <nav>
+                <div><a href="menu.html">Menu</a></div>
+                <div><a href="catering.html">Catering</a></div>
+                <div><a href="privacy.html">Privacy Policy</a></div>
+                <div><a href="terms.html">Terms of Service</a></div>
+            </nav>
+        </div>
+        <div>
+            <h3>Follow Us</h3>
+            <nav>
+                <div><a href="#">Instagram</a></div>
+                <div><a href="#">Facebook</a></div>
+                <div><a href="#">X (Twitter)</a></div>
+                <div><a href="subscribe.html">Subscribe to our newsletter</a></div>
+            </nav>
+        </div>
+        <p>© Orbital Donuts. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

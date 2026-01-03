@@ -1,0 +1,506 @@
+/* ===========================================
+   Orbital Donuts - Main Stylesheet
+   Based on Design Specification v2.0
+   =========================================== */
+
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    /* Primary Colors */
+    --color-rocket-red: hsl(355 82% 56%);
+    --color-space-navy: hsl(225 63% 10%);
+    --color-mars-orange: hsl(16 100% 60%);
+
+    /* Secondary Colors */
+    --color-galaxy-purple: hsl(291 63% 42%);
+    --color-cosmic-blue: hsl(224 66% 33%);
+
+    /* Neutrals */
+    --color-moonlight: hsl(0 0% 100%);
+    --color-stardust: hsl(216 43% 97%);
+    --color-nebula-light: hsl(220 14% 91%);
+    --color-asteroid-gray: hsl(220 9% 46%);
+    --color-meteor-dark: hsl(218 17% 27%);
+
+    /* Functional Colors */
+    --color-success: hsl(160 84% 39%);
+    --color-warning: hsl(38 92% 50%);
+    --color-error: hsl(0 79% 50%);
+
+    /* Spacing Scale */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+
+    /* Design Tokens */
+    --space-donut: 1.5rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-full: 50%;
+
+    /* Shadows */
+    --shadow-card: 0 2px 8px hsl(225 63% 10% / 0.1);
+    --shadow-hover: 0 4px 16px hsl(225 63% 10% / 0.15);
+}
+
+/* ===========================================
+   Base Typography
+   =========================================== */
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-meteor-dark);
+    background-color: var(--color-stardust);
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Orbitron', sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin: 0 0 var(--space-md) 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--color-moonlight);
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-meteor-dark);
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-meteor-dark);
+}
+
+h4 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-meteor-dark);
+}
+
+p {
+    margin: 0 0 var(--space-md) 0;
+}
+
+a {
+    color: var(--color-cosmic-blue);
+    text-decoration: underline;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+ul, ol {
+    margin: 0 0 var(--space-md) 0;
+    padding-left: var(--space-lg);
+}
+
+li {
+    margin-bottom: var(--space-sm);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===========================================
+   Header
+   =========================================== */
+
+header {
+    background-color: var(--color-stardust);
+    border-bottom: 1px solid var(--color-nebula-light);
+    padding: var(--space-md);
+}
+
+header img {
+    max-height: 3rem;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--color-space-navy);
+    margin: var(--space-sm) 0;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header nav li {
+    display: inline;
+    margin-right: var(--space-md);
+}
+
+header nav a {
+    color: var(--color-meteor-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+header nav a:hover {
+    color: var(--color-cosmic-blue);
+    border-bottom: 2px solid var(--color-cosmic-blue);
+}
+
+header > a {
+    display: inline-block;
+    background-color: var(--color-rocket-red);
+    color: var(--color-moonlight);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-top: var(--space-sm);
+}
+
+header > a:hover {
+    background-color: hsl(355 82% 46%);
+}
+
+/* ===========================================
+   Main Content
+   =========================================== */
+
+main {
+    padding: var(--space-xl) var(--space-md);
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
+main > h2 {
+    margin-bottom: var(--space-lg);
+}
+
+section {
+    margin-bottom: var(--space-2xl);
+}
+
+section h3 {
+    margin-bottom: var(--space-md);
+}
+
+/* ===========================================
+   Donut Cards
+   =========================================== */
+
+article {
+    background-color: var(--color-moonlight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    max-width: 300px;
+}
+
+article img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+article h3,
+article h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 500;
+    color: var(--color-meteor-dark);
+    margin: var(--space-sm) 0 0 0;
+}
+
+article p {
+    color: var(--color-asteroid-gray);
+    line-height: 1.6;
+    margin: var(--space-sm) 0 0 0;
+}
+
+article p strong {
+    color: var(--color-meteor-dark);
+    font-size: 1.25rem;
+}
+
+/* ===========================================
+   Buttons
+   =========================================== */
+
+button,
+.button {
+    display: inline-block;
+    background-color: var(--color-rocket-red);
+    color: var(--color-moonlight);
+    text-align: center;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 hsl(355 82% 46%);
+}
+
+button:hover,
+.button:hover {
+    background-color: hsl(355 82% 46%);
+    box-shadow: 0 4px 0 hsl(355 82% 36%);
+}
+
+button:active,
+.button:active {
+    background-color: hsl(355 82% 41%);
+    box-shadow: inset 0 2px 4px hsl(355 82% 30%);
+}
+
+button:focus,
+.button:focus {
+    outline: 3px solid var(--color-cosmic-blue);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    background-color: var(--color-nebula-light);
+    color: var(--color-asteroid-gray);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Secondary Button */
+.button-secondary {
+    background-color: transparent;
+    color: var(--color-cosmic-blue);
+    border: 2px solid var(--color-cosmic-blue);
+    box-shadow: none;
+}
+
+.button-secondary:hover {
+    background-color: hsl(224 66% 33% / 0.1);
+    box-shadow: none;
+}
+
+/* ===========================================
+   Forms
+   =========================================== */
+
+form {
+    max-width: 40rem;
+}
+
+label {
+    display: block;
+    color: var(--color-meteor-dark);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--color-meteor-dark);
+    background-color: var(--color-moonlight);
+    border: 1px solid var(--color-nebula-light);
+    border-radius: var(--radius-sm);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-cosmic-blue);
+    border-width: 2px;
+    outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-asteroid-gray);
+    font-style: italic;
+}
+
+fieldset {
+    border: 1px solid var(--color-nebula-light);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+legend {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--color-meteor-dark);
+    padding: 0 var(--space-sm);
+}
+
+/* Checkboxes and Radio Buttons */
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: var(--space-sm);
+    vertical-align: middle;
+}
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+    display: inline;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+form button[type="submit"] {
+    margin-top: var(--space-lg);
+}
+
+/* ===========================================
+   Footer
+   =========================================== */
+
+footer {
+    background-color: var(--color-space-navy);
+    color: var(--color-stardust);
+    padding: var(--space-2xl) var(--space-md);
+}
+
+footer h3 {
+    font-size: 1.125rem;
+    color: var(--color-moonlight);
+    margin-bottom: var(--space-md);
+}
+
+footer > div {
+    margin-bottom: var(--space-xl);
+}
+
+footer a {
+    color: var(--color-stardust);
+}
+
+footer a:hover {
+    color: var(--color-moonlight);
+}
+
+footer nav {
+    margin: 0;
+}
+
+footer nav div {
+    margin-bottom: var(--space-sm);
+}
+
+footer > p {
+    color: var(--color-asteroid-gray);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-top: var(--space-xl);
+    margin-bottom: 0;
+}
+
+/* ===========================================
+   Utility Classes
+   =========================================== */
+
+.price {
+    color: var(--color-meteor-dark);
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-small {
+    font-size: 0.875rem;
+}
+
+/* ===========================================
+   Page-Specific Styles
+   =========================================== */
+
+/* Hero Section (Homepage) */
+.hero {
+    background-image: url('/images/hero-desktop.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;
+    padding: var(--space-3xl) var(--space-xl);
+}
+
+.hero-content {
+    max-width: 400px;
+    color: var(--color-moonlight);
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-md);
+    text-shadow: 0 2px 4px hsl(225 63% 10% / 0.5);
+}
+
+.hero-content p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-lg);
+}
+
+/* Smaller hero for interior pages */
+.hero-small {
+    background-image: url('/images/storefront-space-street.webp');
+    min-height: 300px;
+    padding: var(--space-2xl) var(--space-xl);
+}
+
+/* Menu page hero */
+.hero-menu {
+    background-image: url('/images/menu-hero-desktop.webp');
+    min-height: 300px;
+    padding: var(--space-2xl) var(--space-xl);
+}
+
+/* Catering page hero */
+.hero-catering {
+    background-image: url('/images/catering-hero-desktop.webp');
+    min-height: 300px;
+    padding: var(--space-2xl) var(--space-xl);
+}
+
+/* About page hero */
+.hero-about {
+    background-image: url('/images/about-hero-desktop.webp');
+    min-height: 300px;
+    padding: var(--space-2xl) var(--space-xl);
+}
