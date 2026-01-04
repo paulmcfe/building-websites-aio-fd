@@ -127,6 +127,11 @@ img {
    =========================================== */
 
 header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
     background-color: var(--color-stardust);
     border-bottom: 1px solid var(--color-nebula-light);
     padding: var(--space-md);
@@ -136,32 +141,37 @@ header img {
     max-height: 3rem;
 }
 
-header h1 {
-    font-size: 1.5rem;
-    color: var(--color-space-navy);
-    margin: var(--space-sm) 0;
+header nav {
+    order: 3;
+    width: 100%;
 }
 
 header nav ul {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
 }
 
 header nav li {
-    display: inline;
-    margin-right: var(--space-md);
+    margin: 0;
 }
 
 header nav a {
+    display: inline-block;
     color: var(--color-meteor-dark);
     text-decoration: none;
     font-weight: 600;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-nebula-light);
+    border-radius: var(--radius-sm);
 }
 
 header nav a:hover {
     color: var(--color-cosmic-blue);
-    border-bottom: 2px solid var(--color-cosmic-blue);
+    border-color: var(--color-cosmic-blue);
 }
 
 header > a {
@@ -174,7 +184,6 @@ header > a {
     font-family: 'Orbitron', sans-serif;
     font-weight: 700;
     font-size: 0.875rem;
-    margin-top: var(--space-sm);
 }
 
 header > a:hover {
@@ -207,13 +216,17 @@ section h3 {
    Donut Cards
    =========================================== */
 
+.donut-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
 article {
     background-color: var(--color-moonlight);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
     padding: var(--space-md);
-    margin-bottom: var(--space-lg);
-    max-width: 300px;
 }
 
 article img {
@@ -394,14 +407,18 @@ footer {
     padding: var(--space-2xl) var(--space-md);
 }
 
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
 footer h3 {
     font-size: 1.125rem;
     color: var(--color-moonlight);
     margin-bottom: var(--space-md);
-}
-
-footer > div {
-    margin-bottom: var(--space-xl);
 }
 
 footer a {
@@ -450,57 +467,147 @@ footer > p {
    Page-Specific Styles
    =========================================== */
 
-/* Hero Section (Homepage) */
+/* Hero Section (Homepage) - Mobile first */
 .hero {
-    background-image: url('/images/hero-desktop.webp');
+    background-image: url('/images/hero-mobile.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    min-height: 400px;
-    padding: var(--space-3xl) var(--space-xl);
+    min-height: 250px;
+    padding: var(--space-xl) var(--space-md);
 }
 
 .hero-content {
-    max-width: 400px;
     color: var(--color-moonlight);
 }
 
 .hero-content h1 {
-    font-size: 2.5rem;
+    font-size: 1.75rem;
     margin-bottom: var(--space-md);
     text-shadow: 0 2px 4px hsl(225 63% 10% / 0.5);
 }
 
 .hero-content p {
-    font-size: 1.125rem;
+    font-size: 1rem;
     line-height: 1.6;
     margin-bottom: var(--space-lg);
 }
 
-/* Smaller hero for interior pages */
-.hero-small {
-    background-image: url('/images/storefront-space-street.webp');
-    min-height: 300px;
-    padding: var(--space-2xl) var(--space-xl);
+/* Interior page heroes - Mobile first */
+.hero-location {
+    background-image: url('/images/location-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
 }
 
-/* Menu page hero */
 .hero-menu {
-    background-image: url('/images/menu-hero-desktop.webp');
-    min-height: 300px;
-    padding: var(--space-2xl) var(--space-xl);
+    background-image: url('/images/menu-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
 }
 
-/* Catering page hero */
 .hero-catering {
-    background-image: url('/images/catering-hero-desktop.webp');
-    min-height: 300px;
-    padding: var(--space-2xl) var(--space-xl);
+    background-image: url('/images/catering-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
 }
 
-/* About page hero */
 .hero-about {
-    background-image: url('/images/about-hero-desktop.webp');
-    min-height: 300px;
-    padding: var(--space-2xl) var(--space-xl);
+    background-image: url('/images/about-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
+}
+
+/* About Section on Homepage */
+.about-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
+.about-preview img {
+    border-radius: var(--radius-md);
+}
+
+/* ===========================================
+   Media Queries - Desktop Layout
+   =========================================== */
+
+@media (min-width: 48em) {
+    /* Header - horizontal layout */
+    header {
+        flex-wrap: nowrap;
+    }
+
+    header nav {
+        order: 0;
+        width: auto;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+
+    header nav ul {
+        flex-wrap: nowrap;
+    }
+
+    /* Hero - larger with desktop image */
+    .hero {
+        background-image: url('/images/hero-desktop.webp');
+        min-height: 400px;
+        padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .hero-content {
+        max-width: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.125rem;
+    }
+
+    /* Interior page heroes - desktop images */
+    .hero-location {
+        background-image: url('/images/location-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .hero-menu {
+        background-image: url('/images/menu-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .hero-catering {
+        background-image: url('/images/catering-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .hero-about {
+        background-image: url('/images/about-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    /* Donut grid - 3 columns */
+    .donut-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* About preview - 2 columns */
+    .about-preview {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    /* Footer - 3 columns */
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
