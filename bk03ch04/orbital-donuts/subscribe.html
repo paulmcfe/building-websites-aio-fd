@@ -13,19 +13,30 @@
 
 <body>
     <header>
-        <img src="/images/orbital-donuts-logo.webp" alt="Orbital Donuts logo" height="35" width="103">
+        <a href="index.html" class="logo">
+            <img src="/images/orbital-donuts-logo.webp" alt="Orbital Donuts logo" height="35" width="103">
+        </a>
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="menu.html">Menu</a></li>
-                <li><a href="order.html">Your Order</a></li>
                 <li><a href="location.html">Location</a></li>
                 <li><a href="catering.html">Catering</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
-        <a href="order.html">Order Now</a>
+        <a href="order.html" class="cart-button" aria-label="View cart">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </a>
+        <a href="order.html" class="order-button">Order Now</a>
     </header>
+
+    <!-- Floating Order Now button for mobile -->
+    <a href="order.html" class="floating-order-button">Order</a>
 
     <main>
         <h2>Subscribe to Our Newsletter</h2>

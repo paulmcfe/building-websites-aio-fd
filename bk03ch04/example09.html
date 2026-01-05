@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Container Query</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .demo-area {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .card-container {
+            container-type: inline-size;
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 3px dashed hsl(291 63% 42%);
+            resize: horizontal;
+            overflow: auto;
+            min-width: 280px;
+            max-width: 100%;
+        }
+
+        .resize-hint {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(291 63% 42%);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+            background-color: hsl(291 63% 42% / 0.2);
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+        }
+
+        .donut-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .donut-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .donut-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .donut-card p {
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .donut-card .price {
+            color: hsl(16 100% 60%);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        @container (min-width: 400px) {
+            .donut-card {
+                flex-direction: row;
+                gap: 1rem;
+            }
+
+            .donut-image {
+                width: 150px;
+                flex-shrink: 0;
+            }
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(224 66% 33% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            Grab the bottom-right corner of the purple dashed box below and drag it to resize!
+        </div>
+
+        <div class="demo-area">
+            <div class="card-container">
+                <div class="resize-hint">↔ Drag the bottom-right corner to resize this container ↔</div>
+
+                <div class="donut-card">
+                    <div class="donut-image"></div>
+                    <div>
+                        <h3>Cosmic Cruller</h3>
+                        <p>A twisted masterpiece glazed with stardust and dreams. Watch how this card automatically
+                            switches from vertical to horizontal layout when the container reaches 400px wide!</p>
+                        <p class="price">$4.99</p>
+                    </div>
+                </div>
+
+                <div class="status">
+                    Container width determines layout, not viewport width
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>How this simple container query works:</h3>
+            <ul>
+                <li><strong>Container setup:</strong> The purple dashed box has <code>container-type: inline-size</code>
+                </li>
+                <li><strong>Default (under 400px):</strong> Card displays vertically with
+                    <code>flex-direction: column</code>
+                </li>
+                <li><strong>At 400px+:</strong> Container query triggers and card switches to
+                    <code>flex-direction: row</code>
+                </li>
+                <li><strong>Key difference:</strong> The card responds to the <em>container's</em> width, not the
+                    browser window width</li>
+            </ul>
+        </div>
+
+    </main>
+</body>
+
+</html>

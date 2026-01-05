@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Named Container Queries</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .sidebar {
+            container-type: inline-size;
+            container-name: sidebar;
+            background-color: hsl(224 66% 33% / 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px dashed hsl(224 66% 33%);
+        }
+
+        .main-content {
+            container-type: inline-size;
+            container-name: main;
+            background-color: hsl(160 84% 39% / 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px dashed hsl(160 84% 39%);
+        }
+
+        .container-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .sidebar .container-label {
+            color: hsl(224 66% 33%);
+        }
+
+        .main-content .container-label {
+            color: hsl(160 84% 39%);
+        }
+
+        .donut-card {
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .donut-card h3 {
+            color: hsl(225 63% 10%);
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .donut-card p {
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        @container sidebar (min-width: 250px) {
+            .donut-card {
+                font-size: 0.875rem;
+            }
+
+            .donut-card h3 {
+                font-size: 0.9rem;
+            }
+
+            .donut-card p {
+                font-size: 0.75rem;
+            }
+        }
+
+        @container main (min-width: 600px) {
+            .donut-card {
+                font-size: 1.125rem;
+            }
+
+            .donut-card h3 {
+                font-size: 1.25rem;
+            }
+
+            .donut-card p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 48em) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background-color: hsl(291 63% 42%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .info-box h3 {
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            Compare the text sizes! The sidebar cards are more compact, while the main content cards are larger.
+        </div>
+
+        <div class="layout">
+            <div class="sidebar">
+                <div class="container-label">Sidebar Container</div>
+
+                <div class="donut-card">
+                    <h3>Cosmic Cruller</h3>
+                    <p>Smaller text size for compact sidebar display.</p>
+                </div>
+
+                <div class="donut-card">
+                    <h3>Galaxy Glazed</h3>
+                    <p>These cards adapt to narrow spaces efficiently.</p>
+                </div>
+
+                <div class="donut-card">
+                    <h3>Meteor Munchkin</h3>
+                    <p>Perfect for sidebar widgets and navigation.</p>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="container-label">Main Container</div>
+
+                <div class="donut-card">
+                    <h3>Rocket Red Velvet</h3>
+                    <p>Larger text size for main content area where there's more room to breathe.</p>
+                </div>
+
+                <div class="donut-card">
+                    <h3>Nebula Nutella</h3>
+                    <p>These cards have more generous typography because they're in a wider container.</p>
+                </div>
+
+                <div class="donut-card">
+                    <h3>Orbit Orange</h3>
+                    <p>The same component, but styled differently based on its named container context.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>How named containers work:</h3>
+            <ul>
+                <li><strong>Sidebar container:</strong> Named "sidebar" with <code>container-name: sidebar</code></li>
+                <li><strong>Main container:</strong> Named "main" with <code>container-name: main</code></li>
+                <li><strong>Specific queries:</strong> <code>@container sidebar (min-width: 250px)</code> targets only
+                    sidebar cards</li>
+                <li><strong>Different styles:</strong> Same component gets different typography based on which container
+                    it's in</li>
+            </ul>
+        </div>
+    </main>
+</body>
+
+</html>

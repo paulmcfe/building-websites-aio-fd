@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Query Units</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .demo-area {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .card-container {
+            container-type: inline-size;
+            background-color: hsl(224 66% 33% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 3px dashed hsl(224 66% 33%);
+            resize: horizontal;
+            overflow: auto;
+            min-width: 300px;
+            max-width: 100%;
+        }
+
+        .resize-hint {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(224 66% 33%);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+            background-color: hsl(224 66% 33% / 0.2);
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+        }
+
+        .donut-card {
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .donut-card h3 {
+            color: hsl(225 63% 10%);
+            font-size: clamp(1.25rem, 5cqi, 2rem);
+            margin: 0 0 1rem 0;
+            transition: font-size 0.1s ease;
+        }
+
+        .donut-card p {
+            color: hsl(220 9% 46%);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0 0 1rem 0;
+        }
+
+        .donut-card .price {
+            color: hsl(16 100% 60%);
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        .highlight {
+            background-color: hsl(291 63% 42%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(160 84% 39% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .visual-demo {
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            border: 2px solid hsl(220 14% 91%);
+        }
+
+        .visual-demo h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(291 63% 42%);
+            margin: 0 0 1rem 0;
+            font-size: 1rem;
+        }
+
+        .size-examples {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .size-example {
+            text-align: center;
+            padding: 1rem;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.25rem;
+        }
+
+        .size-example strong {
+            display: block;
+            color: hsl(225 63% 10%);
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .size-example .demo-text {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(224 66% 33%);
+        }
+
+        @media (max-width: 48em) {
+            .size-examples {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            Drag the bottom-right corner to resize and watch the heading scale smoothly!
+        </div>
+
+        <div class="demo-area">
+            <div class="card-container">
+                <div class="resize-hint">↘️ Drag bottom-right corner to resize ↘️</div>
+
+                <div class="donut-card">
+                    <h3>Cosmic Cruller</h3>
+                    <p>Watch the heading above! It's sized at <code>5cqi</code> (5% of container width), which means it
+                        scales smoothly as you resize. But it's clamped between 1.25rem minimum and 2rem maximum so it
+                        never gets too small or too large.</p>
+                    <p>This creates fluid typography that adapts to the available space while maintaining readability.
+                    </p>
+                    <span class="price">$4.99</span>
+                </div>
+
+                <div class="visual-demo">
+                    <h4>Container Query Units:</h4>
+                    <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.8;">
+                        <li><code>cqi</code> = 1% of container's inline size (usually width)</li>
+                        <li><code>cqw</code> = 1% of container's width</li>
+                        <li><code>cqh</code> = 1% of container's height</li>
+                        <li><code>cqb</code> = 1% of container's block size (usually height)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>How the heading scales:</h3>
+            <ul>
+                <li><strong>Base size:</strong> <code>5cqi</code> means 5% of the container's width</li>
+                <li><strong>Minimum:</strong> Never smaller than <code>1.25rem</code> (20px)</li>
+                <li><strong>Maximum:</strong> Never larger than <code>2rem</code> (32px)</li>
+                <li><strong>Result:</strong> Smooth scaling between those bounds using
+                    <code>clamp(1.25rem, 5cqi, 2rem)</code>
+                </li>
+            </ul>
+
+            <div class="size-examples">
+                <div class="size-example">
+                    <strong>Small Container (300px)</strong>
+                    <div class="demo-text" style="font-size: 1.25rem;">Heading (1.25rem min)</div>
+                </div>
+                <div class="size-example">
+                    <strong>Medium Container (600px)</strong>
+                    <div class="demo-text" style="font-size: 1.625rem;">Heading (scales)</div>
+                </div>
+                <div class="size-example">
+                    <strong>Large Container (900px)</strong>
+                    <div class="demo-text" style="font-size: 2rem;">Heading (2rem max)</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</body>
+
+</html>
