@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aligning items</title>
+    <style>
+        .hero {
+            background-image: url('/images/hero-desktop.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 400px;
+            padding: 1.5rem 1rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 250px;
+            min-height: 400px;
+            color: white;
+            font-size: 1.25rem;;
+        }
+
+        header nav ul {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+header nav li {
+    margin: 0;
+}
+
+header nav a {
+    display: inline-block;
+    color: var(--color-meteor-dark);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-nebula-light);
+    border-radius: var(--radius-sm);
+}
+
+header nav a:hover {
+    color: var(--color-cosmic-blue);
+    border-color: var(--color-cosmic-blue);
+}
+
+header > a {
+    display: inline-block;
+    background-color: var(--color-rocket-red);
+    color: var(--color-moonlight);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+header > a:hover {
+    background-color: hsl(355 82% 46%);
+}
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Orbital Donuts</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order.html">Your Order</a></li>
+                <li><a href="location.html">Location</a></li>
+                <li><a href="catering.html">Catering</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Orbital Donuts!</h1>
+            <p>Out-of-this-world donuts delivered daily. Handmade fresh using locally sourced ingredients and topped with our signature cosmic glazes.</p>
+        </div>
+    </section>
+</body>
+
+</html>

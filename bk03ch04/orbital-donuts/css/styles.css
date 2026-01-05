@@ -216,10 +216,26 @@ section h3 {
    Donut Cards
    =========================================== */
 
+.donut-grid-wrapper {
+    container-type: inline-size;
+}
+
 .donut-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-lg);
+}
+
+@container (min-width: 30em) {
+    .donut-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container (min-width: 45em) {
+    .donut-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 article {
@@ -593,11 +609,6 @@ footer > p {
         background-image: url('/images/about-hero-desktop.webp');
         min-height: 300px;
         padding: var(--space-2xl) var(--space-xl);
-    }
-
-    /* Donut grid - 3 columns */
-    .donut-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
 
     /* About preview - 2 columns */
