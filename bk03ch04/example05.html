@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Sidebars Layout</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 1rem;
+            max-width: 100%;
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr 250px;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sidebar-left {
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .main-content {
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .sidebar-right {
+            background-color: hsl(224 66% 33% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .sidebar-left h3,
+        .sidebar-right h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        .sidebar-left p,
+        .sidebar-right p {
+            font-size: 0.875rem;
+            color: hsl(220 9% 46%);
+            line-height: 1.6;
+        }
+
+        .main-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .main-content p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <div class="layout-grid">
+            <div class="sidebar-left">
+                <h3>Left Sidebar</h3>
+                <p>This sidebar is always 250px wide. It doesn't grow or shrink with the window.</p>
+                <p>This is perfect for navigation menus or secondary content that needs a fixed width.</p>
+            </div>
+
+            <div class="main-content">
+                <h2>Main Content Area</h2>
+                <p>This is the main content area. It uses <code>1fr</code>, which means it takes up one fraction of the
+                    <em>remaining</em> space after the sidebars are sized.</p>
+                <p>Try resizing your browser window. The sidebars stay at 250px, but this center column grows and
+                    shrinks to fill the available space.</p>
+                <p>This creates that classic blog or documentation site layout where you have fixed navigation on the
+                    sides and flexible content in the middle.</p>
+                <p>Notice how the gap property adds consistent spacing between all three columns without needing
+                    margins.</p>
+            </div>
+
+            <div class="sidebar-right">
+                <h3>Right Sidebar</h3>
+                <p>This sidebar is also 250px wide.</p>
+                <p>It's commonly used for ads, related content, or supplementary information that doesn't need as much
+                    space as the main content.</p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
