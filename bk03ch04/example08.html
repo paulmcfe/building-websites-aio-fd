@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Areas Layout</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        .page-layout {
+            display: grid;
+            grid-template-areas:
+                "header header header"
+                "sidebar main main"
+                "footer footer footer";
+            grid-template-columns: 250px 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        header {
+            grid-area: header;
+            background-color: hsl(225 63% 10%);
+            color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(0 0% 100%);
+            margin: 0;
+            font-size: 1.75rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.875rem;
+        }
+
+        aside {
+            grid-area: sidebar;
+            background-color: hsl(291 63% 42% / 0.15);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        aside h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(291 63% 42%);
+            font-size: 1.25rem;
+            margin-top: 0;
+        }
+
+        aside nav a {
+            display: block;
+            color: hsl(224 66% 33%);
+            text-decoration: none;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid hsl(220 14% 91%);
+        }
+
+        aside nav a:hover {
+            color: hsl(291 63% 42%);
+        }
+
+        main {
+            grid-area: main;
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        main h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        main h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(291 63% 42%);
+            margin-top: 2rem;
+        }
+
+        main p {
+            line-height: 1.6;
+        }
+
+        main ul {
+            color: hsl(218 17% 27%);
+            line-height: 1.8;
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: hsl(225 63% 10%);
+            color: hsl(216 43% 97%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+            color: hsl(216 43% 97%);
+        }
+
+        .visual-guide {
+            background-color: hsl(224 66% 33% / 0.1);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 2;
+        }
+
+        .sidebar-highlight {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: hsl(291 63% 42% / 0.1);
+            border-radius: 0.25rem;
+        }
+
+        .sidebar-highlight strong {
+            color: hsl(291 63% 42%);
+        }
+
+        .sidebar-highlight p {
+            font-size: 0.75rem;
+            margin: 0.5rem 0 0 0;
+            color: hsl(220 9% 46%);
+        }
+
+        .main-highlight {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.5rem;
+        }
+
+        .main-highlight p {
+            margin: 0;
+            color: hsl(218 17% 27%);
+        }
+
+        .main-highlight p:first-child {
+            font-weight: 600;
+        }
+
+        .main-highlight p:last-child {
+            font-size: 0.875rem;
+            margin: 0.5rem 0 0 0;
+            color: hsl(220 9% 46%);
+        }
+
+        .tip-box {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: hsl(160 84% 39% / 0.1);
+            border-radius: 0.25rem;
+            color: hsl(218 17% 27%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-layout">
+        <header>
+            <h1>Orbital Donuts</h1>
+            <p>Grid Template Areas</p>
+        </header>
+
+        <aside>
+            <h2>Navigation</h2>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Menu</a>
+                <a href="#">About</a>
+                <a href="#">Catering</a>
+                <a href="#">Contact</a>
+            </nav>
+
+            <div class="sidebar-highlight">
+                <strong>Sidebar Area</strong>
+                <p>This takes up one column</p>
+            </div>
+        </aside>
+
+        <main>
+            <h2>Grid Template Areas Demo</h2>
+            <p>Grid areas let you name sections of your layout using ASCII art. It's incredibly intuitive!</p>
+
+            <pre class="visual-guide">
+┌────────────────────────────────────────┐
+│      header   header   header          │
+├────────────┬────────────┬──────────────┤
+│            │            │              │
+│  sidebar   │    main    │     main     │
+│            │            │              │
+├────────────┴────────────┴──────────────┤
+│      footer   footer   footer          │
+└────────────────────────────────────────┘</pre>
+
+            <h3>How it works:</h3>
+            <ul>
+                <li><strong>Each quoted string is a row:</strong> The layout has three rows</li>
+                <li><strong>Each word is a cell:</strong> Words define which area occupies that cell</li>
+                <li><strong>Repeated names span cells:</strong> "header" appears three times, so it spans all three
+                    columns</li>
+                <li><strong>Elements use grid-area:</strong> <code>header { grid-area: header; }</code></li>
+            </ul>
+
+            <div class="main-highlight">
+                <p>Main Content Area</p>
+                <p>This takes up two columns (see "main main" in the grid template)</p>
+            </div>
+
+            <p class="tip-box">
+                <strong>💡 Pro tip:</strong> Grid areas make responsive layouts easy. You can completely reorganize your
+                layout at different breakpoints by just changing the grid-template-areas string!
+            </p>
+        </main>
+
+        <footer>
+            <p>© Orbital Donuts</p>
+        </footer>
+    </div>
+</body>
+
+</html>

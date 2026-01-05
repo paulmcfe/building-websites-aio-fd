@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using the repeat() function</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        .donut-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .donut-card {
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            padding: 1rem;
+            transition: transform 200ms, box-shadow 200ms;
+        }
+
+        .donut-card:hover {
+            transform: translateY(-0.25rem);
+            box-shadow: 0 4px 16px hsl(225 63% 10% / 0.15);
+        }
+
+        .donut-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            background-color: hsl(220 14% 91%);
+        }
+
+        .donut-card h3 {
+            font-size: 1.25rem;
+            color: hsl(225 63% 10%);
+            margin: 0.5rem 0;
+        }
+
+        .donut-card p {
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+
+        .price {
+            color: hsl(16 100% 60%);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        main>p:last-child {
+            color: hsl(220 9% 46%);
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="donut-menu-grid">
+            <article class="donut-card">
+                <div
+                    style="background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%)); height: 200px; border-radius: 0.5rem;">
+                </div>
+                <h3>Cosmic Cruller</h3>
+                <p>A twisted masterpiece glazed with stardust and dreams.</p>
+                <p class="price">$4.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div
+                    style="background: linear-gradient(135deg, hsl(355 82% 56%), hsl(16 100% 60%)); height: 200px; border-radius: 0.5rem;">
+                </div>
+                <h3>Rocket Red Velvet</h3>
+                <p>Classic red velvet cake donut with cream cheese frosting.</p>
+                <p class="price">$3.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div
+                    style="background: linear-gradient(135deg, hsl(224 66% 33%), hsl(291 63% 42%)); height: 200px; border-radius: 0.5rem;">
+                </div>
+                <h3>Galaxy Glazed</h3>
+                <p>Our signature glaze with swirled colors and edible glitter.</p>
+                <p class="price">$3.49</p>
+            </article>
+
+            <article class="donut-card">
+                <div
+                    style="background: linear-gradient(135deg, hsl(16 100% 60%), hsl(38 92% 50%)); height: 200px; border-radius: 0.5rem;">
+                </div>
+                <h3>Meteor Munchkin</h3>
+                <p>Chocolate cake donut holes rolled in cinnamon sugar.</p>
+                <p class="price">$2.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div
+                    style="background: linear-gradient(135deg, hsl(291 63% 42%), hsl(355 82% 56%)); height: 200px; border-radius: 0.5rem;">
+                </div>
+                <h3>Nebula Nutella</h3>
+                <p>Filled with hazelnut spread and topped with cosmic sprinkles.</p>
+                <p class="price">$4.49</p>
+            </article>
+
+            <article class="donut-card">
+                <div
+                    style="background: linear-gradient(135deg, hsl(224 66% 33%), hsl(160 84% 39%)); height: 200px; border-radius: 0.5rem;">
+                </div>
+                <h3>Orbit Orange</h3>
+                <p>Fresh orange zest meets vanilla cream in this citrus delight.</p>
+                <p class="price">$3.99</p>
+            </article>
+        </div>
+
+        <p>Tip: Try resizing your window. All three columns stay equal width at all times.</p>
+    </main>
+</body>
+
+</html>

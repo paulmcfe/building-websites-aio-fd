@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Grid with auto-fit</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        main>p {
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .responsive-donut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .donut-card {
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            padding: 1rem;
+        }
+
+
+        .donut-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .donut-card h3 {
+            font-size: 1.25rem;
+            color: hsl(225 63% 10%);
+            margin: 0.5rem 0;
+        }
+
+        .donut-card p {
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+
+        .donut-card .price {
+            color: hsl(16 100% 60%);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 3rem auto;
+            max-width: 1400px;
+        }
+
+        .info-box h3 {
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            color: hsl(218 17% 27%);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            <strong>Try resizing your browser window!</strong> Watch as the columns automatically adjust from 1 to 2
+            to 3+ columns without any media queries.
+        </div>
+
+        <div class="responsive-donut-grid">
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));"></div>
+                <h3>Cosmic Cruller</h3>
+                <p>A twisted masterpiece glazed with stardust and dreams.</p>
+                <p class="price">$4.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(355 82% 56%), hsl(16 100% 60%));"></div>
+                <h3>Rocket Red Velvet</h3>
+                <p>Classic red velvet cake donut with cream cheese frosting.</p>
+                <p class="price">$3.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(224 66% 33%), hsl(291 63% 42%));"></div>
+                <h3>Galaxy Glazed</h3>
+                <p>Our signature glaze with swirled colors and edible glitter.</p>
+                <p class="price">$3.49</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(16 100% 60%), hsl(38 92% 50%));"></div>
+                <h3>Meteor Munchkin</h3>
+                <p>Chocolate cake donut holes rolled in cinnamon sugar.</p>
+                <p class="price">$2.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(291 63% 42%), hsl(355 82% 56%));"></div>
+                <h3>Nebula Nutella</h3>
+                <p>Filled with hazelnut spread and topped with cosmic sprinkles.</p>
+                <p class="price">$4.49</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(224 66% 33%), hsl(160 84% 39%));"></div>
+                <h3>Orbit Orange</h3>
+                <p>Fresh orange zest meets vanilla cream in this citrus delight.</p>
+                <p class="price">$3.99</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(38 92% 50%), hsl(355 82% 56%));"></div>
+                <h3>Saturn Sprinkle</h3>
+                <p>Vanilla cake donut with rainbow sprinkles and vanilla glaze.</p>
+                <p class="price">$3.49</p>
+            </article>
+
+            <article class="donut-card">
+                <div class="donut-image"
+                    style="background: linear-gradient(135deg, hsl(160 84% 39%), hsl(224 66% 33%));"></div>
+                <h3>Asteroid Apple Fritter</h3>
+                <p>Chunks of fresh apple in a cinnamon-spiced fritter.</p>
+                <p class="price">$4.49</p>
+            </article>
+        </div>
+
+        <div class="info-box">
+            <h3>How it works:</h3>
+            <ul>
+                <li><strong>auto-fit:</strong> Creates as many columns as will fit in the available space</li>
+                <li><strong>minmax(300px, 1fr):</strong> Each column is at least 300px wide but can grow to fill space
+                </li>
+                <li><strong>Result:</strong> On a narrow screen you get 1 column. On a tablet you get 2. On a wide
+                    desktop you get 3 or more.</li>
+                <li><strong>No media queries needed!</strong> The grid adapts automatically to any screen size.</li>
+            </ul>
+        </div>
+    </main>
+</body>
+
+</html>
