@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Making decisions with if...else</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <main>
+        <article>
+            <h4>Galaxy Glazed</h4>
+            <img src="/images/galaxy-glazed.webp"
+                alt="Classic glazed donut with purple and blue galaxy pattern and edible glitter" height="256"
+                width="256">
+            <p>Our signature glaze with swirled cosmic colors and edible glitter. A customer favorite since day one!</p>
+            <p class="price">$3.49</p>
+            <p><button type="button" disabled>Add to Cart</button></p>
+            <p id="stock-status">Out of stock</p>
+        </article>
+    </main>
+    <script>
+        const donutsInStock = 3;
+        const statusElement = document.querySelector('#stock-status');
+
+        if (donutsInStock === 0) {
+            statusElement.textContent = "Sold out!";
+            statusElement.style.color = "red";
+        } else if (donutsInStock <= 5) {
+            statusElement.textContent = `Only ${donutsInStock} left!`;
+            statusElement.style.color = "orange";
+        } else {
+            statusElement.textContent = "In stock! Order now.";
+            statusElement.style.color = "green";
+        }
+    </script>
+</body>
+
+</html>

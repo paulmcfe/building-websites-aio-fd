@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with attributes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <main>
+        <h2>Donut of the Day</h2>
+        <article id="galaxy-glazed">
+            <h4 id="featured-name">Galaxy Glazed</h4>
+            <img id="featured-donut" src="/images/cosmic-cruller.webp"
+                alt="Twisted cruller with purple and blue galaxy glaze and edible stars." height="256" width="256">
+            <p id="featured-description">
+                A twisted masterpiece glazed with our signature galaxy glaze and topped with edible stars.
+            </p>
+            <p class="price">$4.99</p>
+            <p><button type="button" disabled>Add to Cart</button></p>
+        </article>
+    </main>
+    <script>
+        const donutImage = document.getElementById('featured-donut');
+        const donutName = document.getElementById('featured-name');
+        const donutDescription = document.getElementById('featured-description');
+
+        // Change to a different donut
+        donutImage.setAttribute('src', '/images/nebula-nutella.webp');
+        donutImage.setAttribute('alt', 'Donut filled with Nutella and topped with hazelnuts');
+        donutDescription.textContent = "Cake donut filled with creamy Nutella and topped with crushed hazelnuts."
+    </script>
+</body>
+
+</html>

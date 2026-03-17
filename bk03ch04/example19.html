@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example 17: Centering Elements Perfectly - Orbital Donuts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .demo-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .demo-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .centered-container-flexbox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));
+            border-radius: 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .centered-container-grid {
+            display: grid;
+            place-items: center;
+            min-height: 400px;
+            background: linear-gradient(135deg, hsl(160 84% 39%), hsl(224 66% 33%));
+            border-radius: 0.5rem;
+        }
+
+        .centered-content {
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 8px 24px hsl(0 0% 0% / 0.3);
+            max-width: 400px;
+        }
+
+        .centered-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .centered-content p {
+            color: hsl(220 9% 46%);
+            line-height: 1.6;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .centered-content .btn {
+            background-color: hsl(355 82% 56%);
+            color: hsl(0 0% 100%);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .centered-content .btn:hover {
+            background-color: hsl(355 82% 46%);
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid hsl(0 0% 100% / 0.3);
+            border-top-color: hsl(0 0% 100%);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .method-label {
+            text-align: center;
+            font-weight: 700;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+            background-color: hsl(224 66% 33% / 0.1);
+            color: hsl(224 66% 33%);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-item {
+            text-align: center;
+        }
+
+        .mini-demo {
+            min-height: 200px;
+            border-radius: 0.5rem;
+            background-color: hsl(220 14% 91%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-item p {
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        @media (max-width: 48em) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <div class="highlight">
+            Two simple techniques that center content both horizontally and vertically!
+        </div>
+
+        <div class="demo-section">
+            <h2>Method 1: Flexbox Centering</h2>
+            <div class="method-label">display: flex + justify-content: center + align-items: center</div>
+            <div class="centered-container-flexbox">
+                <div class="centered-content">
+                    <h3>Welcome!</h3>
+                    <p>This content is perfectly centered using Flexbox. Works great for modals, loading screens, and
+                        hero sections.</p>
+                    <button class="btn">Get Started</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Method 2: Grid Centering</h2>
+            <div class="method-label">display: grid + place-items: center</div>
+            <div class="centered-container-grid">
+                <div class="centered-content">
+                    <h3>Even Simpler!</h3>
+                    <p>Grid centering uses just one property: place-items. It's shorthand for both align-items and
+                        justify-items.</p>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>How the techniques compare:</h3>
+            <ul>
+                <li><strong>Flexbox method:</strong> <code>justify-content: center</code> centers horizontally,
+                    <code>align-items: center</code> centers vertically
+                </li>
+                <li><strong>Grid method:</strong> <code>place-items: center</code> does both in one line (shorthand for
+                    <code>align-items</code> and <code>justify-items</code>)
+                </li>
+                <li><strong>Both work great:</strong> Choose Flexbox if you're already using it for layout, or Grid for
+                    the shortest code</li>
+                <li><strong>Common uses:</strong> Loading spinners, modal dialogs, "coming soon" pages, error messages,
+                    hero sections</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>Real-World Examples</h2>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="mini-demo">
+                        <div class="spinner"></div>
+                    </div>
+                    <h4>Loading Spinner</h4>
+                    <p>Perfect centering for loading states</p>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="mini-demo">
+                        <div
+                            style="background-color: hsl(0 0% 100%); padding: 1.5rem; border-radius: 0.5rem; box-shadow: 0 4px 12px hsl(0 0% 0% / 0.15);">
+                            <h4 style="margin: 0 0 0.5rem 0; color: hsl(225 63% 10%);">Modal Dialog</h4>
+                            <p style="margin: 0; color: hsl(220 9% 46%); font-size: 0.875rem;">Centered overlay content
+                            </p>
+                        </div>
+                    </div>
+                    <h4>Modal Dialog</h4>
+                    <p>Centered popups and overlays</p>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="mini-demo">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎉</div>
+                            <div style="font-weight: 700; color: hsl(225 63% 10%);">Coming Soon!</div>
+                        </div>
+                    </div>
+                    <h4>Coming Soon Page</h4>
+                    <p>Full-page centered messages</p>
+                </div>
+
+                <div class="comparison-item">
+                    <div class="mini-demo">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚠️</div>
+                            <div style="font-weight: 700; color: hsl(355 82% 56%);">Error 404</div>
+                        </div>
+                    </div>
+                    <h4>Error Messages</h4>
+                    <p>Centered status messages</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</body>
+
+</html>

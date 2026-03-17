@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Filters Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+            padding: 2rem;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: hsl(225 63% 10%);
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            padding: 1rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            border-left: 4px solid hsl(224 66% 33%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .demo-box {
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .demo-box h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: hsl(225 63% 10%);
+            border-bottom: 2px solid hsl(291 63% 42%);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-container {
+            width: 100%;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.2);
+        }
+
+        .demo-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .code {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: hsl(220 14% 96%);
+            border-left: 3px solid hsl(224 66% 33%);
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: hsl(218 17% 27%);
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background-color: hsl(291 63% 42% / 0.1);
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        /* Filter effects */
+        .original {
+            filter: none;
+        }
+
+        .blur-effect {
+            filter: blur(5px);
+        }
+
+        .brightness-effect {
+            filter: brightness(120%);
+        }
+
+        .contrast-effect {
+            filter: contrast(150%);
+        }
+
+        .grayscale-effect {
+            filter: grayscale(100%);
+        }
+
+        .saturate-effect {
+            filter: saturate(150%);
+        }
+
+        .combined-effect {
+            filter: brightness(110%) saturate(120%);
+        }
+
+        .drop-shadow-effect {
+            filter: drop-shadow(0 4px 8px hsl(225 63% 10% / 0.5));
+        }
+
+        .hover-demo {
+            transition: filter 200ms ease-out;
+            cursor: pointer;
+        }
+
+        .hover-demo:hover {
+            filter: brightness(110%) saturate(120%);
+        }
+
+        .hover-instruction {
+            text-align: center;
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CSS Filters Demo</h1>
+
+    <div class="intro">
+        <h3 style="margin-top: 0;">Applying CSS Filters</h3>
+        <p>CSS filters let you apply visual effects to images and elements directly in your stylesheet—no image editing
+            software required. Below you'll see the same Orbital Donuts storefront photo with different filters applied.
+        </p>
+    </div>
+
+    <div class="container">
+        <!-- Original -->
+        <div class="demo-box">
+            <h2>Original (No Filter)</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront"
+                    class="demo-image original">
+            </div>
+            <div class="code">filter: none;</div>
+            <div class="note">
+                The original image with no filters applied. This is your baseline for comparison.
+            </div>
+        </div>
+
+        <!-- Blur -->
+        <div class="demo-box">
+            <h2>blur()</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront with blur"
+                    class="demo-image blur-effect">
+            </div>
+            <div class="code">filter: blur(5px);</div>
+            <div class="note">
+                Creates a Gaussian blur. Higher pixel values create more blur. Great for background images behind text
+                overlays.
+            </div>
+        </div>
+
+        <!-- Brightness -->
+        <div class="demo-box">
+            <h2>brightness()</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront brighter"
+                    class="demo-image brightness-effect">
+            </div>
+            <div class="code">filter: brightness(120%);</div>
+            <div class="note">
+                Makes the image brighter. 100% is the original, values above 100% brighten, below 100% darken.
+            </div>
+        </div>
+
+        <!-- Contrast -->
+        <div class="demo-box">
+            <h2>contrast()</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront with contrast"
+                    class="demo-image contrast-effect">
+            </div>
+            <div class="code">filter: contrast(150%);</div>
+            <div class="note">
+                Increases the difference between light and dark areas. 100% is original, higher values make the image
+                punchier.
+            </div>
+        </div>
+
+        <!-- Grayscale -->
+        <div class="demo-box">
+            <h2>grayscale()</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront in black and white"
+                    class="demo-image grayscale-effect">
+            </div>
+            <div class="code">filter: grayscale(100%);</div>
+            <div class="note">
+                Converts the image to black and white. 0% is full color, 100% is completely grayscale.
+            </div>
+        </div>
+
+        <!-- Saturate -->
+        <div class="demo-box">
+            <h2>saturate()</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront with vivid colors"
+                    class="demo-image saturate-effect">
+            </div>
+            <div class="code">filter: saturate(150%);</div>
+            <div class="note">
+                Increases color intensity. 100% is original, higher values make colors more vibrant, lower values
+                desaturate.
+            </div>
+        </div>
+
+        <!-- Combined Filters -->
+        <div class="demo-box">
+            <h2>Combined Filters</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront with multiple filters"
+                    class="demo-image combined-effect">
+            </div>
+            <div class="code">filter: brightness(110%) saturate(120%);</div>
+            <div class="note">
+                Multiple filters can be combined! This makes the image slightly brighter and more saturated—the hover
+                effect used on donut images in the book.
+            </div>
+        </div>
+
+        <!-- Drop Shadow -->
+        <div class="demo-box">
+            <h2>drop-shadow()</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront with shadow"
+                    class="demo-image drop-shadow-effect">
+            </div>
+            <div class="code">filter: drop-shadow(0 4px 8px hsl(225 63% 10% / 0.5));</div>
+            <div class="note">
+                Creates a shadow that follows the shape of the image, including transparent areas. Unlike box-shadow
+                which creates a rectangular shadow.
+            </div>
+        </div>
+
+        <!-- Interactive Hover Demo -->
+        <div class="demo-box">
+            <h2>Interactive: Hover Effect</h2>
+            <div class="image-container">
+                <img src="/images/storefront-space-street.webp" alt="Orbital Donuts storefront - hover to see effect"
+                    class="demo-image hover-demo">
+            </div>
+            <div class="hover-instruction">👆 Hover over the image</div>
+            <div class="code">img:hover {<br>&nbsp;&nbsp;&nbsp;&nbsp;filter: brightness(110%) saturate(120%);<br>}</div>
+            <div class="note">
+                This demonstrates the hover effect from the book. The image smoothly transitions to being brighter and
+                more saturated when you hover over it.
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

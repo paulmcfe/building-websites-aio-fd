@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creating a function</title>
+</head>
+
+<body>
+    <h1>Creating a function</h1>
+    <p>Open your browser's console to see the results!</p>
+    <script>
+        function calculateTotal(price, quantity) {
+            const subtotal = price * quantity;
+            return subtotal;
+        }
+
+        const crullerTotal = calculateTotal(3.50, 2);    // 7
+        const nuggetTotal = calculateTotal(4.25, 3);     // 12.75
+        const ringTotal = calculateTotal(3.75, 1);       // 3.75
+
+        console.log(`The value of crullerTotal is ${crullerTotal}.`);
+        console.log(`The value of nuggetTotal is ${nuggetTotal}.`);
+        console.log(`The value of ringTotal is ${ringTotal}.`);
+    </script>
+</body>
+
+</html>

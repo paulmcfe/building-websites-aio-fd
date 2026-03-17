@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-Classes Demos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+            padding: 2rem;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: hsl(225 63% 10%);
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            padding: 1rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            border-left: 4px solid hsl(224 66% 33%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .demo-box {
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .demo-box h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: hsl(225 63% 10%);
+            border-bottom: 2px solid hsl(291 63% 42%);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-area {
+            padding: 1.5rem;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.5rem;
+            min-height: 100px;
+        }
+
+        .code {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: hsl(220 14% 96%);
+            border-left: 3px solid hsl(224 66% 33%);
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: hsl(218 17% 27%);
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background-color: hsl(291 63% 42% / 0.1);
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .instruction {
+            text-align: center;
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Hover demo */
+        .hover-button {
+            background-color: hsl(355 82% 56%);
+            color: hsl(0 0% 100%);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 200ms ease-out;
+        }
+
+        .hover-button:hover {
+            background-color: hsl(355 82% 46%);
+        }
+
+        /* Focus demo */
+        .focus-input {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            padding: 0.75rem;
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            color: hsl(218 17% 27%);
+            background-color: hsl(0 0% 100%);
+            border: 1px solid hsl(220 14% 91%);
+            border-radius: 0.25rem;
+            margin: 0 auto;
+        }
+
+        .focus-input:focus {
+            border-color: hsl(224 66% 33%);
+            outline: 3px solid hsl(224 66% 33% / 0.3);
+        }
+
+        /* Active demo */
+        .active-button {
+            background-color: hsl(355 82% 56%);
+            color: hsl(0 0% 100%);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 100ms ease-out;
+        }
+
+        .active-button:active {
+            transform: translateY(2px);
+        }
+
+        /* Disabled demo */
+        .disabled-button {
+            background-color: hsl(220 14% 91%);
+            color: hsl(220 9% 46%);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        /* Structural pseudo-classes demo */
+        .article-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .demo-article {
+            background-color: hsl(0 0% 100%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid transparent;
+        }
+
+        .demo-article:first-child {
+            border: 2px solid hsl(16 100% 60%);
+        }
+
+        /* nth-child demo */
+        .nth-list {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .nth-item {
+            padding: 1rem;
+            border-radius: 0.25rem;
+        }
+
+        .nth-item:nth-child(odd) {
+            background-color: hsl(0 0% 100%);
+        }
+
+        .nth-item:nth-child(even) {
+            background-color: hsl(216 43% 97%);
+        }
+
+        /* last-child demo */
+        .paragraph-section p {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.25rem;
+        }
+
+        .paragraph-section p:last-child {
+            margin-bottom: 0;
+            background-color: hsl(291 63% 42% / 0.2);
+            font-weight: 600;
+        }
+
+        /* not() demo */
+        .link-demo {
+            padding: 1.5rem;
+        }
+
+        .link-demo nav {
+            background-color: hsl(225 63% 10%);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .link-demo nav a {
+            color: hsl(0 0% 100%);
+            text-decoration: none;
+            margin-right: 1rem;
+            font-weight: 600;
+        }
+
+        .link-demo a:not(nav a) {
+            color: hsl(224 66% 33%);
+            text-decoration: underline;
+        }
+
+        .link-demo p {
+            line-height: 1.8;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Pseudo-Classes Demo</h1>
+
+    <div class="intro">
+        <h3 style="margin-top: 0;">Styling States with Pseudo-Classes</h3>
+        <p>Pseudo-classes let you style elements based on their state or position. They always start with a colon (:).
+            Interact with the examples below to see how each pseudo-class works!</p>
+    </div>
+
+    <div class="container">
+        <!-- :hover -->
+        <div class="demo-box">
+            <h2>:hover - Mouse Over State</h2>
+            <div class="instruction">👆 Hover over the button</div>
+            <div class="demo-area">
+                <div class="button-group">
+                    <button class="hover-button">Hover Over Me</button>
+                </div>
+            </div>
+            <div class="code">button:hover {<br>&nbsp;&nbsp;&nbsp;&nbsp;background-color: hsl(355 82% 46%);<br>}</div>
+            <div class="note">
+                The <strong>:hover</strong> pseudo-class applies when the mouse cursor is over an element. Perfect for
+                providing visual feedback that something is interactive.
+            </div>
+        </div>
+
+        <!-- :focus -->
+        <div class="demo-box">
+            <h2>:focus - Keyboard Focus State</h2>
+            <div class="instruction">👆 Click or tab into the input field</div>
+            <div class="demo-area">
+                <input type="text" class="focus-input" placeholder="Click or tab here to focus">
+            </div>
+            <div class="code">input:focus {<br>&nbsp;&nbsp;&nbsp;&nbsp;border-color: hsl(224 66%
+                33%);<br>&nbsp;&nbsp;&nbsp;&nbsp;outline: 3px solid hsl(224 66% 33% / 0.3);<br>}</div>
+            <div class="note">
+                The <strong>:focus</strong> pseudo-class applies when an element has keyboard focus. Essential for
+                accessibility—keyboard users need to see which element they're interacting with.
+            </div>
+        </div>
+
+        <!-- :active -->
+        <div class="demo-box">
+            <h2>:active - Being Clicked State</h2>
+            <div class="instruction">👆 Click and hold the button</div>
+            <div class="demo-area">
+                <div class="button-group">
+                    <button class="active-button">Click and Hold Me</button>
+                </div>
+            </div>
+            <div class="code">button:active {<br>&nbsp;&nbsp;&nbsp;&nbsp;transform: translateY(2px);<br>}</div>
+            <div class="note">
+                The <strong>:active</strong> pseudo-class applies while an element is being clicked. Notice how the
+                button moves down slightly, creating a "pressed" effect.
+            </div>
+        </div>
+
+        <!-- :disabled -->
+        <div class="demo-box">
+            <h2>:disabled - Disabled Form Elements</h2>
+            <div class="demo-area">
+                <div class="button-group">
+                    <button class="hover-button">Enabled Button</button>
+                    <button class="disabled-button" disabled>Disabled Button</button>
+                </div>
+            </div>
+            <div class="code">button:disabled {<br>&nbsp;&nbsp;&nbsp;&nbsp;opacity:
+                0.5;<br>&nbsp;&nbsp;&nbsp;&nbsp;cursor: not-allowed;<br>}</div>
+            <div class="note">
+                The <strong>:disabled</strong> pseudo-class applies to form elements that have the disabled attribute.
+                The disabled button can't be clicked and shows a "not-allowed" cursor.
+            </div>
+        </div>
+
+        <!-- :first-child -->
+        <div class="demo-box">
+            <h2>:first-child - First Element</h2>
+            <div class="demo-area">
+                <div class="article-list">
+                    <div class="demo-article">
+                        <strong>Article 1 (First Child)</strong> - This article has a special orange border because it's
+                        the first child.
+                    </div>
+                    <div class="demo-article">
+                        <strong>Article 2</strong> - Regular styling
+                    </div>
+                    <div class="demo-article">
+                        <strong>Article 3</strong> - Regular styling
+                    </div>
+                </div>
+            </div>
+            <div class="code">article:first-child {<br>&nbsp;&nbsp;&nbsp;&nbsp;border: 2px solid hsl(16 100% 60%);<br>}
+            </div>
+            <div class="note">
+                The <strong>:first-child</strong> pseudo-class selects the first element among siblings. Great for
+                highlighting featured content or giving special treatment to the first item in a list.
+            </div>
+        </div>
+
+        <!-- :last-child -->
+        <div class="demo-box">
+            <h2>:last-child - Last Element</h2>
+            <div class="demo-area">
+                <div class="paragraph-section">
+                    <p>First paragraph with normal spacing below.</p>
+                    <p>Second paragraph with normal spacing below.</p>
+                    <p>Last paragraph has no bottom margin and special styling.</p>
+                </div>
+            </div>
+            <div class="code">section p:last-child {<br>&nbsp;&nbsp;&nbsp;&nbsp;margin-bottom: 0;<br>}</div>
+            <div class="note">
+                The <strong>:last-child</strong> pseudo-class selects the last element among siblings. Commonly used to
+                remove bottom margins from the last item to prevent unwanted spacing.
+            </div>
+        </div>
+
+        <!-- :nth-child() -->
+        <div class="demo-box">
+            <h2>:nth-child() - Alternating Rows</h2>
+            <div class="demo-area">
+                <div class="nth-list">
+                    <div class="nth-item">Item 1 - Odd (white background)</div>
+                    <div class="nth-item">Item 2 - Even (light background)</div>
+                    <div class="nth-item">Item 3 - Odd (white background)</div>
+                    <div class="nth-item">Item 4 - Even (light background)</div>
+                    <div class="nth-item">Item 5 - Odd (white background)</div>
+                    <div class="nth-item">Item 6 - Even (light background)</div>
+                </div>
+            </div>
+            <div class="code">article:nth-child(odd) {<br>&nbsp;&nbsp;&nbsp;&nbsp;background-color: hsl(0 0%
+                100%);<br>}<br><br>article:nth-child(even) {<br>&nbsp;&nbsp;&nbsp;&nbsp;background-color: hsl(216 43%
+                97%);<br>}</div>
+            <div class="note">
+                The <strong>:nth-child()</strong> pseudo-class lets you select elements based on their position using
+                formulas. Using <strong>odd</strong> and <strong>even</strong> creates alternating "zebra stripe"
+                patterns for better readability.
+            </div>
+        </div>
+
+        <!-- :not() -->
+        <div class="demo-box">
+            <h2>:not() - Excluding Elements</h2>
+            <div class="demo-area link-demo">
+                <nav>
+                    <a href="#">Home</a>
+                    <a href="#">Menu</a>
+                    <a href="#">About</a>
+                </nav>
+                <p>
+                    This paragraph contains <a href="#">a regular link</a> that gets special styling.
+                    The navigation links above don't get this styling because they're excluded using :not().
+                    Here's <a href="#">another regular link</a> to demonstrate.
+                </p>
+            </div>
+            <div class="code">a:not(nav a) {<br>&nbsp;&nbsp;&nbsp;&nbsp;color: hsl(224 66%
+                33%);<br>&nbsp;&nbsp;&nbsp;&nbsp;text-decoration: underline;<br>}</div>
+            <div class="note">
+                The <strong>:not()</strong> pseudo-class excludes elements from a rule. Here, all links get blue styling
+                and underlines <em>except</em> links inside the nav element, which keep their navigation styling.
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

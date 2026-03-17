@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common event types</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        #search-box {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--color-meteor-dark);
+            background-color: var(--color-moonlight);
+            border: 1px solid var(--color-nebula-light);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        #search-box:focus {
+            border-color: var(--color-cosmic-blue);
+            border-width: 2px;
+            outline: none;
+        }
+
+        #search-box::placeholder {
+            color: var(--color-asteroid-gray);
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section>
+            <h3>Search</h3>
+            <input type="search" id="search-box" placeholder="Search donuts...">
+            <div class="donut-grid-wrapper">
+                <div class="donut-grid">
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const donuts = [
+            {
+                name: "Galaxy Glazed",
+                src: "/images/galaxy-glazed.webp",
+                description: "Our signature glaze with swirled cosmic colors and edible glitter. A customer favorite since day one!",
+                price: 3.49
+            },
+            {
+                name: "Moonlight Maple Bar",
+                src: "/images/moonlight-maple-bar.webp",
+                description: "Classic maple bar topped with real maple frosting. Simple, delicious, perfect.",
+                price: 3.49
+            },
+            {
+                name: "Starlight Sprinkle",
+                src: "/images/starlight-sprinkle.webp",
+                description: "Vanilla frosted donut covered in star-shaped sprinkles. Kids love it, adults do too!",
+                price: 3.49
+            },
+            {
+                name: "Orbit Original",
+                src: "/images/orbit-original.webp",
+                description: "Our classic old-fashioned cake donut. No frills, just pure donut perfection.",
+                price: 2.99
+            },
+            {
+                name: "Cosmic Cruller",
+                src: "/images/cosmic-cruller.webp",
+                description: "A twisted masterpiece glazed with our signature galaxy glaze and topped with edible stars.",
+                price: 4.99
+            },
+            {
+                name: "Rocket Red Velvet",
+                src: "/images/rocket-red-velvet.webp",
+                description: "Classic red velvet cake donut with tangy cream cheese frosting. Houston, we have a winner!",
+                price: 3.99
+            },
+            {
+                name: "Nebula Nutella",
+                src: "/images/nebula-nutella.webp",
+                description: "Chocolate cake donut filled with creamy Nutella and topped with crushed hazelnuts.",
+                price: 4.49
+            },
+            {
+                name: "Asteroid Almond",
+                src: "/images/asteroid-almond.webp",
+                description: "Almond cake donut with almond glaze and toasted sliced almonds. Nutty and nice!",
+                price: 3.99
+            },
+            {
+                name: "Meteor Munchkin",
+                src: "/images/meteor-munchkin.webp",
+                description: "Chocolate cake donut holes rolled in cinnamon sugar. Perfect for sharing, or not!",
+                price: 2.99
+            },
+            {
+                name: "Vegan Vanilla Orbit",
+                src: "/images/vegan-vanilla-orbit.webp",
+                description: "Delicious vegan donut with vanilla glaze. You won't believe it's dairy-free and egg-free!",
+                price: 4.49
+            },
+            {
+                name: "Gluten-Free Chocolate Galaxy",
+                src: "/images/gluten-free-chocolate.webp",
+                description: "Rich chocolate donut made with gluten-free flour. Just as delicious as the original!",
+                price: 4.49
+            }
+        ];
+
+        const grid = document.querySelector(".donut-grid");
+
+        function createCard(donut) {
+            const article = document.createElement("article");
+
+            const h4 = document.createElement("h4");
+            h4.textContent = donut.name;
+
+            const img = document.createElement("img");
+            img.src = donut.src;
+            img.alt = donut.name;
+            img.height = 256;
+            img.width = 256;
+
+            const desc = document.createElement("p");
+            desc.textContent = donut.description;
+
+            const price = document.createElement("p");
+            price.className = "price";
+            price.textContent = `$${donut.price.toFixed(2)}`;
+
+            const btnP = document.createElement("p");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = true;
+            btn.textContent = "Add to Cart";
+            btnP.appendChild(btn);
+
+            article.append(h4, img, desc, price, btnP);
+            return article;
+        }
+
+        function renderDonuts(list) {
+            grid.innerHTML = "";
+            list.forEach((donut) => grid.appendChild(createCard(donut)));
+        }
+
+        renderDonuts(donuts);
+
+        const searchBox = document.getElementById("search-box");
+
+        searchBox.addEventListener("input", function () {
+            const query = searchBox.value.toLowerCase();
+            const matches = donuts.filter((donut) =>
+                donut.name.toLowerCase().includes(query) ||
+                donut.description.toLowerCase().includes(query)
+            );
+            renderDonuts(matches);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding and removing CSS classes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .sold-out {
+            opacity: 0.5;
+        }
+
+        .status-warning {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <article id="galaxy-glazed">
+            <h4>Galaxy Glazed</h4>
+            <img src="/images/galaxy-glazed.webp"
+                alt="Classic glazed donut with purple and blue galaxy pattern and edible glitter" height="256"
+                width="256">
+            <p>Our signature glaze with swirled cosmic colors and edible glitter. A customer favorite since day one!</p>
+            <p class="price">$3.49</p>
+            <p><button type="button" disabled>Add to Cart</button></p>
+            <p id="stock-status">In stock</p>
+        </article>
+    </main>
+    <script>
+        const soldOut = true;
+
+        if (soldOut) {
+            const card = document.getElementById('galaxy-glazed');
+            card.classList.add('sold-out');
+
+            const status = document.getElementById('stock-status');
+            status.textContent = 'Sold Out';
+            status.classList.add('status-warning');
+        }
+    </script>
+</body>
+
+</html>

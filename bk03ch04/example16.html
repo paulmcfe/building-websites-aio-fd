@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <title>Multi-Column Content</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .content-wrapper h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+            column-span: all;
+        }
+
+        .about-content {
+            column-count: 1;
+            column-gap: 2rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .about-content p {
+            margin: 0 0 1rem 0;
+            break-inside: avoid;
+        }
+
+        @media (min-width: 48em) {
+            .about-content {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 64em) {
+            .about-content {
+                column-count: 3;
+            }
+        }
+
+        .highlight {
+            background-color: hsl(291 63% 42%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(160 84% 39% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            Resize your browser window to see the text reflow from 1 to 2 to 3 columns!
+        </div>
+
+        <div class="content-wrapper">
+            <h2>About Orbital Donuts</h2>
+            <div class="about-content">
+                <p>Welcome to Orbital Donuts, where culinary artistry meets
+                    cosmic wonder!</p>
+                <p>On October 4, 1957, the world looked up as Sputnik crossed
+                    the sky. Two weeks later, on October 19th, the Keaton
+                    family opened the doors to a little corner shop with a
+                    big dream: Orbital Donuts.</p>
+                <p>What started as a small operation with just Paul Keaton
+                    (current owner Sally's grandfather) and a single employee
+                    has grown into a beloved neighborhood spot with a team of
+                    six dedicated donut enthusiasts. But we've kept the same
+                    commitment to quality: every donut is still made by hand,
+                    using locally sourced ingredients whenever possible, and
+                    we still bake fresh throughout the day. </p>
+                <p>What sets Orbital Donuts apart is our commitment to innovation without sacrificing tradition. We
+                    start with time-tested techniques passed down through generations, then add unexpected flavor
+                    combinations that transport your taste buds to another galaxy.</p>
+
+                <p>Our signature glazes are made in-house every morning, incorporating exotic ingredients like lavender
+                    from Provence, matcha from Kyoto, and Madagascar vanilla. We believe that great donuts deserve great
+                    coffee, which is why we partner with local roasters to offer the perfect pairing for every pastry.
+                </p>
+
+                <p>The space theme isn't just aesthetic—it's about exploration and pushing boundaries. Just as
+                    astronomers discover new celestial bodies, we're constantly experimenting with new flavors,
+                    textures, and techniques. Our test kitchen is a playground for creativity, where classic meets
+                    contemporary.</p>
+
+                <p>We're proud to be a community-focused business. From hosting fundraisers for local schools to
+                    providing job training opportunities, Orbital Donuts is committed to making a positive impact both
+                    inside and outside our kitchen.</p>
+
+                <p>Our team of bakers arrives before dawn to prepare each batch with care and precision. Quality is
+                    never compromised—if a donut doesn't meet our standards, it doesn't leave our kitchen. This
+                    dedication to excellence has earned us a loyal following and recognition from food critics across
+                    the region.</p>
+
+                <p>Whether you're stopping by for your morning coffee and a classic glazed, treating yourself to our
+                    famous Cosmic Cruller, or ordering a custom assortment for a special event, we promise an experience
+                    that's truly out of this world. Thank you for being part of the Orbital Donuts family!</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>How the multi-column layout works:</h3>
+            <ul>
+                <li><strong>Mobile (under 768px):</strong> <code>column-count: 1</code> keeps text in a single column
+                    for easy reading</li>
+                <li><strong>Tablet (768px - 1023px):</strong> <code>column-count: 2</code> splits text into two columns
+                </li>
+                <li><strong>Desktop (1024px+):</strong> <code>column-count: 3</code> creates three columns for efficient
+                    use of space</li>
+                <li><strong>Column gap:</strong> 2rem spacing between columns prevents text from feeling cramped</li>
+                <li><strong>Break inside avoid:</strong> Paragraphs stay together and don't split across columns</li>
+            </ul>
+        </div>
+    </main>
+</body>
+
+</html>

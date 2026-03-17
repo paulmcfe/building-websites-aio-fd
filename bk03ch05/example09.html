@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-Elements Demos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+            padding: 2rem;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: hsl(225 63% 10%);
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            padding: 1rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            border-left: 4px solid hsl(224 66% 33%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .demo-box {
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .demo-box h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: hsl(225 63% 10%);
+            border-bottom: 2px solid hsl(291 63% 42%);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-area {
+            padding: 1.5rem;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.5rem;
+        }
+
+        .code {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: hsl(220 14% 96%);
+            border-left: 3px solid hsl(224 66% 33%);
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: hsl(218 17% 27%);
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background-color: hsl(291 63% 42% / 0.1);
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .instruction {
+            text-align: center;
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* ::before with emoji */
+        .emoji-heading::before {
+            content: '🍩 ';
+            margin-right: 0.5rem;
+        }
+
+        /* ::after with external link icon */
+        .external-links a[href^="http"]::after {
+            content: ' ↗';
+            font-size: 0.75em;
+            color: hsl(220 9% 46%);
+        }
+
+        /* Article with gradient bar */
+        .accent-article {
+            position: relative;
+            background-color: hsl(0 0% 100%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .accent-article::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    hsl(291 63% 42%),
+                    hsl(224 66% 33%));
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        .accent-article h3 {
+            margin-top: 0;
+            color: hsl(225 63% 10%);
+        }
+
+        /* Custom ::selection */
+        .selection-demo::selection {
+            background-color: hsl(291 63% 42% / 0.3);
+            color: hsl(225 63% 10%);
+        }
+
+        .selection-demo {
+            padding: 1rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            line-height: 1.8;
+        }
+
+        /* Decorative quotes using ::before and ::after */
+        .fancy-quote {
+            position: relative;
+            padding: 2rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            font-style: italic;
+            color: hsl(225 63% 10%);
+        }
+
+        .fancy-quote::before {
+            content: '"';
+            position: absolute;
+            top: -0.25rem;
+            left: 0.5rem;
+            font-size: 4rem;
+            color: hsl(291 63% 42%);
+            line-height: 1;
+        }
+
+        .fancy-quote::after {
+            content: '"';
+            position: absolute;
+            bottom: -0.5rem;
+            right: 0.5rem;
+            font-size: 4rem;
+            color: hsl(291 63% 42%);
+            line-height: 1;
+        }
+
+        /* Counter with ::before */
+        .counter-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: donut-counter;
+        }
+
+        .counter-list li {
+            padding: 0.75rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .counter-list li::before {
+            counter-increment: donut-counter;
+            content: counter(donut-counter);
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.5rem;
+            height: 1.5rem;
+            background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));
+            color: hsl(0 0% 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .demo-content {
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .demo-content p {
+            margin: 0 0 1rem 0;
+            line-height: 1.6;
+        }
+
+        .demo-content p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Pseudo-Elements Demo</h1>
+
+    <div class="intro">
+        <h3 style="margin-top: 0;">Creating Content with Pseudo-Elements</h3>
+        <p>Pseudo-elements let you style specific parts of elements or create virtual elements that don't exist in your
+            HTML. They use two colons (::) to distinguish them from pseudo-classes. The <code>content</code> property is
+            required when using ::before or ::after.</p>
+    </div>
+
+    <div class="container">
+        <!-- ::before with emoji -->
+        <div class="demo-box">
+            <h2>::before - Decorative Icons</h2>
+            <div class="demo-area">
+                <h3 class="emoji-heading">Our Signature Donuts</h3>
+                <h3 class="emoji-heading">Featured Flavors</h3>
+                <h3 class="emoji-heading">Customer Favorites</h3>
+            </div>
+            <div class="code">h2::before {<br>&nbsp;&nbsp;&nbsp;&nbsp;content: '🍩
+                ';<br>&nbsp;&nbsp;&nbsp;&nbsp;margin-right: 0.5rem;<br>}</div>
+            <div class="note">
+                The <strong>::before</strong> pseudo-element inserts content before an element's actual content. Here it
+                adds a donut emoji before each heading without requiring any changes to the HTML.
+            </div>
+        </div>
+
+        <!-- ::after with external link icon -->
+        <div class="demo-box">
+            <h2>::after - External Link Indicators</h2>
+            <div class="demo-area">
+                <div class="demo-content external-links">
+                    <p>Check out these donut resources:</p>
+                    <p><a href="https://example.com">National Donut Day History</a></p>
+                    <p><a href="https://example.org">Donut Making Guide</a></p>
+                    <p><a href="https://example.net">Best Donut Shops in America</a></p>
+                </div>
+            </div>
+            <div class="code">a[href^="http"]::after {<br>&nbsp;&nbsp;&nbsp;&nbsp;content: '
+                ↗';<br>&nbsp;&nbsp;&nbsp;&nbsp;font-size: 0.75em;<br>&nbsp;&nbsp;&nbsp;&nbsp;color: hsl(220 9%
+                46%);<br>}</div>
+            <div class="note">
+                The <strong>::after</strong> pseudo-element inserts content after an element's content. This example
+                adds an arrow icon after external links, helping users know when they're leaving the site.
+            </div>
+        </div>
+
+        <!-- ::before for gradient accent bar -->
+        <div class="demo-box">
+            <h2>::before - Gradient Accent Bar</h2>
+            <div class="demo-area">
+                <article class="accent-article">
+                    <h3>Cosmic Cruller</h3>
+                    <p>A twisted masterpiece glazed with stardust and dreams. This donut features our signature galaxy
+                        glaze with edible stars.</p>
+                    <p><strong>$4.99</strong></p>
+                </article>
+                <article class="accent-article">
+                    <h3>Rocket Red Velvet</h3>
+                    <p>Classic red velvet cake donut with cream cheese frosting and a hint of cosmic magic.</p>
+                    <p><strong>$3.99</strong></p>
+                </article>
+            </div>
+            <div class="code">article {<br>&nbsp;&nbsp;&nbsp;&nbsp;position: relative;<br>}<br><br>article::before
+                {<br>&nbsp;&nbsp;&nbsp;&nbsp;content: '';<br>&nbsp;&nbsp;&nbsp;&nbsp;position:
+                absolute;<br>&nbsp;&nbsp;&nbsp;&nbsp;top: 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;left:
+                0;<br>&nbsp;&nbsp;&nbsp;&nbsp;width: 4px;<br>&nbsp;&nbsp;&nbsp;&nbsp;height:
+                100%;<br>&nbsp;&nbsp;&nbsp;&nbsp;background:
+                linear-gradient(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to
+                bottom,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hsl(291 63%
+                42%),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hsl(224 66%
+                33%)<br>&nbsp;&nbsp;&nbsp;&nbsp;);<br>&nbsp;&nbsp;&nbsp;&nbsp;border-radius: 0.5rem 0 0 0.5rem;<br>}
+            </div>
+            <div class="note">
+                An empty <code>content: ''</code> creates a pseudo-element with no text, perfect for decorative
+                elements. This creates a gradient-colored bar on the left edge of each card without any extra HTML
+                elements.
+            </div>
+        </div>
+
+        <!-- ::selection for custom text selection -->
+        <div class="demo-box">
+            <h2>::selection - Custom Text Selection</h2>
+            <div class="instruction">👆 Select/highlight some text below</div>
+            <div class="demo-area">
+                <div class="selection-demo">
+                    <p><strong>Try selecting this text!</strong></p>
+                    <p>Welcome to Orbital Donuts, where we combine traditional donut-making techniques with
+                        out-of-this-world creativity. Our founder, Sally Keaton, started Orbital Donuts in 2012 with a
+                        simple mission: make the best donuts in the galaxy.</p>
+                    <p>Every donut is handmade fresh daily using locally sourced ingredients and topped with our
+                        signature cosmic glazes. Whether you're stopping by for a quick breakfast or ordering a dozen
+                        for your office, we've got something for everyone.</p>
+                </div>
+            </div>
+            <div class="code">::selection {<br>&nbsp;&nbsp;&nbsp;&nbsp;background-color: hsl(291 63% 42% /
+                0.3);<br>&nbsp;&nbsp;&nbsp;&nbsp;color: hsl(225 63% 10%);<br>}</div>
+            <div class="note">
+                The <strong>::selection</strong> pseudo-element styles text that users have highlighted. This uses the
+                brand's Galaxy Purple color with transparency to create a custom selection that reinforces brand
+                identity.
+            </div>
+        </div>
+
+        <!-- ::before and ::after for decorative quotes -->
+        <div class="demo-box">
+            <h2>::before and ::after - Decorative Quotes</h2>
+            <div class="demo-area">
+                <blockquote class="fancy-quote">
+                    These are hands-down the best donuts I've ever had. The Cosmic Cruller is out of this world!
+                </blockquote>
+            </div>
+            <div class="code">blockquote::before {<br>&nbsp;&nbsp;&nbsp;&nbsp;content:
+                '"';<br>&nbsp;&nbsp;&nbsp;&nbsp;/* positioned at top-left */<br>&nbsp;&nbsp;&nbsp;&nbsp;font-size:
+                4rem;<br>&nbsp;&nbsp;&nbsp;&nbsp;color: hsl(291 63% 42%);<br>}<br><br>blockquote::after
+                {<br>&nbsp;&nbsp;&nbsp;&nbsp;content: '"';<br>&nbsp;&nbsp;&nbsp;&nbsp;/* positioned at bottom-right
+                */<br>&nbsp;&nbsp;&nbsp;&nbsp;font-size: 4rem;<br>&nbsp;&nbsp;&nbsp;&nbsp;color: hsl(291 63% 42%);<br>}
+            </div>
+            <div class="note">
+                Both <strong>::before</strong> and <strong>::after</strong> can be used on the same element! This
+                creates decorative quotation marks without cluttering the HTML. Each pseudo-element can be positioned
+                and styled independently.
+            </div>
+        </div>
+
+        <!-- ::before with CSS counters -->
+        <div class="demo-box">
+            <h2>::before - Automatic Numbering with Counters</h2>
+            <div class="demo-area">
+                <ul class="counter-list">
+                    <li>Mix the dry ingredients together</li>
+                    <li>Add the wet ingredients and blend until smooth</li>
+                    <li>Pipe into donut molds</li>
+                    <li>Bake at 350°F for 12-15 minutes</li>
+                    <li>Let cool, then glaze with cosmic glaze</li>
+                    <li>Top with edible stars and enjoy!</li>
+                </ul>
+            </div>
+            <div class="code">ul {<br>&nbsp;&nbsp;&nbsp;&nbsp;counter-reset: donut-counter;<br>}<br><br>li::before
+                {<br>&nbsp;&nbsp;&nbsp;&nbsp;counter-increment: donut-counter;<br>&nbsp;&nbsp;&nbsp;&nbsp;content:
+                counter(donut-counter);<br>&nbsp;&nbsp;&nbsp;&nbsp;/* Styled as circular badge */<br>}</div>
+            <div class="note">
+                CSS counters with <strong>::before</strong> can create custom numbered lists. The browser automatically
+                increments the counter for each item, creating styled number badges without JavaScript.
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

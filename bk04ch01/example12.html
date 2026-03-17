@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combining arrays and objects</title>
+</head>
+
+<body>
+    <h1>Combining arrays and objects</h1>
+    <nav id="menu-list"></nav>
+    <script>
+        const menu = [
+            { name: "Cosmic Cruller", price: 3.50, isVegan: false },
+            { name: "Vegan Vanilla Orbit", price: 4.25, isVegan: true },
+            { name: "Starlight Sprinkle", price: 3.75, isVegan: false }
+        ];
+
+        const menuList = document.querySelector('#menu-list');
+
+        menu.forEach(function (item) {
+            const entry = document.createElement('p');
+            entry.textContent = `${item.name} — $${item.price}`;
+            if (item.isVegan) {
+                entry.textContent += " (Vegan)";
+            }
+            menuList.appendChild(entry);
+        });
+
+    </script>
+</body>
+
+</html>

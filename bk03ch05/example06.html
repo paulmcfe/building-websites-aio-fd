@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transform Origin Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+            padding: 2rem;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: hsl(225 63% 10%);
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            padding: 1rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            border-left: 4px solid hsl(224 66% 33%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .demo-box {
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .demo-box h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: hsl(225 63% 10%);
+            border-bottom: 2px solid hsl(291 63% 42%);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-area {
+            min-height: 250px;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .box-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .rotating-box {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: hsl(0 0% 100%);
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px hsl(225 63% 10% / 0.3);
+            transform-origin: left center;
+            transition: transform 500ms ease-out;
+        }
+
+        .rotating-box.closed {
+            transform: rotate(90deg);
+        }
+
+        .box-center {
+            transform-origin: center center;
+        }
+
+        .box-top-left {
+            transform-origin: top left;
+        }
+
+        .box-bottom-right {
+            transform-origin: bottom right;
+        }
+
+        .toggle-button {
+            display: block;
+            margin: 1rem auto 0;
+            padding: 0.75rem 1.5rem;
+            background-color: hsl(355 82% 56%);
+            color: hsl(0 0% 100%);
+            border: none;
+            border-radius: 0.25rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 0 hsl(355 82% 46%);
+        }
+
+        .toggle-button:hover {
+            background-color: hsl(355 82% 46%);
+        }
+
+        .toggle-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 hsl(355 82% 46%);
+        }
+
+        .code {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: hsl(220 14% 96%);
+            border-left: 3px solid hsl(224 66% 33%);
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: hsl(218 17% 27%);
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background-color: hsl(291 63% 42% / 0.1);
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .origin-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: hsl(355 82% 56%);
+            border: 2px solid hsl(0 0% 100%);
+            border-radius: 50%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .dot-left {
+            left: 0;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .dot-center {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .dot-top-left {
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .dot-bottom-right {
+            right: 0;
+            bottom: 0;
+            transform: translate(50%, 50%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Transform Origin Demo</h1>
+
+    <div class="intro">
+        <h3 style="margin-top: 0;">Understanding transform-origin</h3>
+        <p>By default, transforms happen around an element's center point. The <code>transform-origin</code> property
+            lets you change this pivot point. Click the toggle buttons below to see how the same rotation
+            (rotate(90deg)) behaves differently depending on where the origin is set.</p>
+        <p>The red dot shows the pivot point for each rotation.</p>
+    </div>
+
+    <div class="container">
+        <!-- Left Center Origin -->
+        <div class="demo-box">
+            <h2>transform-origin: left center</h2>
+            <div class="demo-area">
+                <div class="box-container">
+                    <div class="origin-dot dot-left"></div>
+                    <div class="rotating-box" id="box1">
+                        BOX
+                    </div>
+                </div>
+            </div>
+            <button class="toggle-button" onclick="toggleBox('box1')">Toggle Rotation</button>
+            <div class="code">transform-origin: left center;<br>transform: rotate(90deg);</div>
+            <div class="note">
+                <strong>Pivots from left edge:</strong> The box rotates 90 degrees clockwise around the middle of its
+                left edge.
+            </div>
+        </div>
+
+        <!-- Center Center Origin (Default) -->
+        <div class="demo-box">
+            <h2>transform-origin: center center</h2>
+            <div class="demo-area">
+                <div class="box-container">
+                    <div class="origin-dot dot-center"></div>
+                    <div class="rotating-box box-center" id="box2">
+                        BOX
+                    </div>
+                </div>
+            </div>
+            <button class="toggle-button" onclick="toggleBox('box2')">Toggle Rotation</button>
+            <div class="code">transform-origin: center center;<br>transform: rotate(90deg);</div>
+            <div class="note">
+                <strong>Default behavior:</strong> The box rotates around its exact center point, spinning in place like
+                a wheel.
+            </div>
+        </div>
+
+        <!-- Top Left Origin -->
+        <div class="demo-box">
+            <h2>transform-origin: top left</h2>
+            <div class="demo-area">
+                <div class="box-container">
+                    <div class="origin-dot dot-top-left"></div>
+                    <div class="rotating-box box-top-left" id="box3">
+                        BOX
+                    </div>
+                </div>
+            </div>
+            <button class="toggle-button" onclick="toggleBox('box3')">Toggle Rotation</button>
+            <div class="code">transform-origin: top left;<br>transform: rotate(90deg);</div>
+            <div class="note">
+                <strong>Corner pivot:</strong> The box rotates around its top-left corner, swinging down and to the
+                right.
+            </div>
+        </div>
+
+        <!-- Bottom Right Origin -->
+        <div class="demo-box">
+            <h2>transform-origin: bottom right</h2>
+            <div class="demo-area">
+                <div class="box-container">
+                    <div class="origin-dot dot-bottom-right"></div>
+                    <div class="rotating-box box-bottom-right" id="box4">
+                        BOX
+                    </div>
+                </div>
+            </div>
+            <button class="toggle-button" onclick="toggleBox('box4')">Toggle Rotation</button>
+            <div class="code">transform-origin: bottom right;<br>transform: rotate(90deg);</div>
+            <div class="note">
+                <strong>Opposite corner:</strong> The box pivots from its bottom-right corner, rotating upward and to
+                the left.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(boxId) {
+            const box = document.getElementById(boxId);
+            box.classList.toggle('closed');
+        }
+    </script>
+
+</body>
+
+</html>

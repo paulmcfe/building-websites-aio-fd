@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using data attributes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <main>
+        <article>
+            <h4>Galaxy Glazed</h4>
+            <img src="/images/galaxy-glazed.webp" alt="Galaxy glazed" height="256" width="256">
+            <p>Our signature glaze with swirled cosmic colors and edible glitter. A customer favorite since day one!</p>
+            <p class="price">$3.49</p>
+            <p><button id="order-button" type="button">Add to Cart</button></p>
+            <p id="order-message"></p>
+        </article>
+    </main>
+    <script>
+        const button = document.getElementById('order-button');
+        const message = document.getElementById('order-message');
+
+        button.addEventListener('click', function () {
+            message.textContent = 'Donut added to cart. Thanks!';
+            message.style.color = 'green';
+            button.blur();
+        });
+    </script>
+</body>
+
+</html>

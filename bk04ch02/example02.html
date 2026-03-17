@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecting with querySelectorAll</title>
+</head>
+
+<body>
+    <h1>Our Menu</h1>
+    <ul id="donut-list">
+        <li class="donut-item">Galaxy Glazed — $3.49</li>
+        <li class="donut-item">Cosmic Cruller — $4.99</li>
+        <li class="donut-item">Starlight Sprinkle — $3.49</li>
+        <li class="donut-item">Rocket Red Velvet — $3.99</li>
+    </ul>
+    <script>
+        const donutItems = document.querySelectorAll('.donut-item');
+        donutItems.forEach(function (item) {
+            console.log(item.textContent);
+        });
+    </script>
+</body>
+
+</html>

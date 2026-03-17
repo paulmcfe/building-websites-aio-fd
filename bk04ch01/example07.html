@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handling multiple cases with switch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <main>
+        <section>
+            <h2>Featured Donut of the Day</h2>
+            <article class="featured-donut">
+                <h3>Cosmic Cruller</h3>
+                <img src="/images/cosmic-cruller.webp" alt="Donut of the day" height="256" width="256">
+
+            </article>
+        </section>
+    </main>
+    <script>
+        const dayOfWeek = new Date().getDay();
+        let todaysSpecial;
+        let todaysSpecialImage;
+
+        switch (dayOfWeek) {
+            case 1:
+                todaysSpecial = "Meteor Munchkin";
+                todaysSpecialImage = "meteor-munchkin.webp"
+                break;
+            case 2:
+                todaysSpecial = "Asteroid Almond";
+                todaysSpecialImage = "asteroid-almond.webp"
+                break;
+            case 3:
+                todaysSpecial = "Nebula Nutella";
+                todaysSpecialImage = "nebula-nutella.webp"
+                break;
+            case 4:
+                todaysSpecial = "Vegan Vanilla Orbit";
+                todaysSpecialImage = "vegan-vanilla-orbit.webp"
+                break;
+            case 5:
+                todaysSpecial = "Rocket Red Velvet";
+                todaysSpecialImage = "rocket-red-velvet.webp"
+                break;
+            default:
+                todaysSpecial = "Starlight Sprinkle";
+                todaysSpecialImage = "starlight-sprinkle.webp"
+        }
+        document.querySelector(".featured-donut h3").textContent = todaysSpecial;
+        document.querySelector(".featured-donut img").src = `/images/${todaysSpecialImage}`;
+
+    </script>
+</body>
+
+</html>

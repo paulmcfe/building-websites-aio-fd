@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reordering Items Visually</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .screen-indicator {
+            text-align: center;
+            padding: 1rem;
+            background-color: hsl(291 63% 42% / 0.2);
+            border-radius: 0.25rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: hsl(291 63% 42%);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .layout-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .main-content {
+            order: 2;
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            border: 3px solid hsl(224 66% 33%);
+        }
+
+        .main-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(224 66% 33%);
+            margin-top: 0;
+        }
+
+        .main-content .order-indicator {
+            display: inline-block;
+            background-color: hsl(224 66% 33%);
+            color: hsl(0 0% 100%);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        .sidebar {
+            order: 1;
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            border: 3px solid hsl(291 63% 42%);
+        }
+
+        .sidebar h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(291 63% 42%);
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+
+        .sidebar .order-indicator {
+            display: inline-block;
+            background-color: hsl(291 63% 42%);
+            color: hsl(0 0% 100%);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        .sidebar-item {
+            padding: 1rem;
+            background-color: hsl(291 63% 42% / 0.1);
+            border-radius: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(291 63% 42%);
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .sidebar-item p {
+            margin: 0;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        @media (min-width: 64em) {
+            .layout-container {
+                flex-direction: row;
+            }
+
+            .main-content {
+                order: 1;
+                flex: 1;
+            }
+
+            .sidebar {
+                order: 2;
+                flex: 0 0 300px;
+            }
+
+            .screen-indicator {
+                background-color: hsl(160 84% 39% / 0.2);
+                color: hsl(160 84% 19%);
+            }
+        }
+
+        .info-box {
+            background-color: hsl(224 66% 33% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .html-order {
+            background-color: hsl(355 82% 56% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .html-order h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(355 82% 56%);
+            margin-top: 0;
+        }
+
+        .html-order p {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            Resize your browser window to see the layout reorder at 1024px!
+        </div>
+
+        <div class="screen-indicator">
+            Current layout: <span id="layoutMode">Mobile (sidebar first)</span>
+        </div>
+
+        <div class="layout-container">
+            <article class="main-content">
+                <h2>
+                    Main Content
+                    <span class="order-indicator" id="mainOrder">Visual Order: 2</span>
+                </h2>
+                <p>This is the main content area. In the HTML, this comes first because it's the most important content
+                    for screen readers and SEO.</p>
+                <p style="margin-top: 1rem;">However, on mobile screens (under 1024px), we use <code>order: 2</code> to
+                    display the sidebar first. This lets mobile users access navigation and quick links before scrolling
+                    through the main content.</p>
+                <p style="margin-top: 1rem;">On desktop screens (1024px and wider), we switch to <code>order: 1</code>
+                    so the main content appears first, with the sidebar on the right where users expect it.</p>
+                <p style="margin-top: 1rem;">The key insight: HTML order stays the same (main content first for
+                    accessibility), but the visual order changes based on screen size.</p>
+            </article>
+
+            <aside class="sidebar">
+                <h2>
+                    Sidebar
+                    <span class="order-indicator" id="sidebarOrder">Visual Order: 1</span>
+                </h2>
+
+                <div class="sidebar-item">
+                    <h3>🍩 Featured Donut</h3>
+                    <p>Cosmic Cruller - $4.99</p>
+                </div>
+
+                <div class="sidebar-item">
+                    <h3>📍 Location</h3>
+                    <p>123 Space Street</p>
+                </div>
+
+                <div class="sidebar-item">
+                    <h3>⏰ Hours</h3>
+                    <p>Mon-Fri: 6am-8pm</p>
+                </div>
+
+                <div class="sidebar-item">
+                    <h3>📞 Contact</h3>
+                    <p>(317) 555-3145</p>
+                </div>
+            </aside>
+        </div>
+
+        <div class="html-order">
+            <h3>HTML Source Order</h3>
+            <p>&lt;main-content&gt; comes FIRST in HTML (for accessibility and SEO)</p>
+            <p style="margin-top: 0.5rem;">&lt;sidebar&gt; comes SECOND in HTML</p>
+        </div>
+
+        <div class="info-box">
+            <h3>How the order property works:</h3>
+            <ul>
+                <li><strong>Default value:</strong> All flex items have <code>order: 0</code> by default</li>
+                <li><strong>Mobile (under 1024px):</strong> Main content gets <code>order: 2</code>, sidebar gets
+                    <code>order: 1</code>, so sidebar appears first
+                </li>
+                <li><strong>Desktop (1024px+):</strong> Main content gets <code>order: 1</code>, sidebar gets
+                    <code>order: 2</code>, so main content appears first
+                </li>
+                <li><strong>Lower numbers first:</strong> Items are displayed in ascending order value (1, then 2, then
+                    3, etc.)</li>
+                <li><strong>HTML stays the same:</strong> The source order doesn't change—only the visual presentation
+                    changes</li>
+                <li><strong>Accessibility note:</strong> Screen readers follow HTML order, not visual order, which is
+                    why we keep main content first in the HTML</li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+        function updateIndicators() {
+            const width = window.innerWidth;
+            const isDesktop = width >= 1024;
+
+            const layoutMode = document.getElementById('layoutMode');
+            const mainOrder = document.getElementById('mainOrder');
+            const sidebarOrder = document.getElementById('sidebarOrder');
+
+            if (isDesktop) {
+                layoutMode.textContent = 'Desktop (main content first)';
+                mainOrder.textContent = 'Visual Order: 1';
+                sidebarOrder.textContent = 'Visual Order: 2';
+            } else {
+                layoutMode.textContent = 'Mobile (sidebar first)';
+                mainOrder.textContent = 'Visual Order: 2';
+                sidebarOrder.textContent = 'Visual Order: 1';
+            }
+        }
+
+        updateIndicators();
+        window.addEventListener('resize', updateIndicators);
+    </script>
+</body>
+
+</html>

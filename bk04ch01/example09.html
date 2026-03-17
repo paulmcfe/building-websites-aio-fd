@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common array methods</title>
+</head>
+
+<body>
+    <h1>Common array methods</h1>
+    <p>Open your browser's console to see the results!</p>
+    <script>
+        const cart = ["Cosmic Cruller", "Nebula Nuggets"];
+
+        // Add to the end
+        cart.push("Saturn Ring");
+        console.log(cart);
+
+        // Remove from the end
+        const lastItem = cart.pop();
+        console.log(cart);
+
+        // Check if an item exists
+        cart.includes("Cosmic Cruller");  // true
+
+        // Find the position of an item
+        cart.indexOf("Nebula Nuggets");   // 1
+
+    </script>
+</body>
+
+</html>

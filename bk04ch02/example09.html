@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creating and adding elements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <section class="hero hero-menu">
+        <div class="hero-content">
+            <h1>Our Menu</h1>
+        </div>
+    </section>
+
+    <main>
+        <p>All donuts are made fresh daily using locally sourced ingredients. We open at 6am and bake throughout the day
+            until we sell out!</p>
+
+        <section>
+            <h3>Classic Donuts</h3>
+            <div class="donut-grid-wrapper">
+                <div class="donut-grid">
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script>
+        const donuts = [
+            {
+                name: "Galaxy Glazed",
+                src: "/images/galaxy-glazed.webp",
+                description: "Our signature glaze with swirled cosmic colors and edible glitter. A customer favorite since day one!",
+                price: 3.49
+            },
+            {
+                name: "Moonlight Maple Bar",
+                src: "/images/moonlight-maple-bar.webp",
+                description: "Classic maple bar topped with real maple frosting. Simple, delicious, perfect.",
+                price: 3.49
+            },
+            {
+                name: "Starlight Sprinkle",
+                src: "/images/starlight-sprinkle.webp",
+                description: "Vanilla frosted donut covered in star-shaped sprinkles. Kids love it, adults do too!",
+                price: 3.49
+            },
+            {
+                name: "Orbit Original",
+                src: "/images/orbit-original.webp",
+                description: "Our classic old-fashioned cake donut. No frills, just pure donut perfection.",
+                price: 2.99
+            }
+        ];
+
+        const grid = document.querySelector(".donut-grid");
+
+        donuts.forEach((donut) => {
+            const article = document.createElement("article");
+
+            const h4 = document.createElement("h4");
+            h4.textContent = donut.name;
+
+            const img = document.createElement("img");
+            img.src = donut.src;
+            img.alt = donut.name;
+            img.height = 256;
+            img.width = 256;
+
+            const desc = document.createElement("p");
+            desc.textContent = donut.description;
+
+            const price = document.createElement("p");
+            price.className = "price";
+            price.textContent = `$${donut.price.toFixed(2)}`;
+
+            const btnP = document.createElement("p");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = true;
+            btn.textContent = "Add to Cart";
+            btnP.appendChild(btn);
+
+            article.append(h4, img, desc, price, btnP);
+            grid.appendChild(article);
+        });
+    </script>
+</body>
+
+</html>

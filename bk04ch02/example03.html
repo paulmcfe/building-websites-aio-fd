@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changing text content</title>
+</head>
+
+<body>
+    <p id="promo">Get a <em>free donut</em> with your first order!</p>
+    <script>
+        const promo = document.getElementById('promo');
+
+        // This replaces everything, including the <em> tag
+        promo.textContent = 'Free Starlight Sprinkle with every dozen!';
+    </script>
+</body>
+
+</html>

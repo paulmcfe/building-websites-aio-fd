@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preventing Layout Overflow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .demo-section {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .demo-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .label {
+            text-align: center;
+            font-weight: 700;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .label-bad {
+            background-color: hsl(355 82% 56% / 0.2);
+            color: hsl(355 82% 36%);
+        }
+
+        .label-good {
+            background-color: hsl(160 84% 39% / 0.2);
+            color: hsl(160 84% 19%);
+        }
+
+        /* BAD EXAMPLE - No min-width: 0 */
+        .flex-container-bad {
+            display: flex;
+            gap: 1rem;
+            background-color: hsl(0 0% 100%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 3px solid hsl(355 82% 56%);
+            overflow-x: auto;
+        }
+
+        .flex-item-bad {
+            flex: 1 1 200px;
+            background-color: hsl(216 43% 97%);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            border: 2px solid hsl(355 82% 56% / 0.3);
+        }
+
+        .flex-item-bad .long-text {
+            background-color: hsl(355 82% 56% / 0.1);
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            word-break: keep-all;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* GOOD EXAMPLE - With min-width: 0 */
+        .flex-container-good {
+            display: flex;
+            gap: 1rem;
+            background-color: hsl(0 0% 100%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 3px solid hsl(160 84% 39%);
+        }
+
+        .flex-item-good {
+            flex: 1 1 200px;
+            min-width: 0;
+            background-color: hsl(216 43% 97%);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            border: 2px solid hsl(160 84% 39% / 0.3);
+        }
+
+        .flex-item-good .long-text {
+            background-color: hsl(160 84% 39% / 0.1);
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            overflow-wrap: break-word;
+        }
+
+        /* IMAGE EXAMPLES */
+        .image-container-bad {
+            display: flex;
+            gap: 1rem;
+            background-color: hsl(0 0% 100%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 3px solid hsl(355 82% 56%);
+            overflow-x: auto;
+        }
+
+        .image-item-bad {
+            flex: 0 0 auto;
+            background-color: hsl(216 43% 97%);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            border: 2px solid hsl(355 82% 56% / 0.3);
+        }
+
+        .image-item-bad .demo-image {
+            width: 400px;
+            height: 300px;
+            border-radius: 0.25rem;
+            object-fit: cover;
+        }
+
+        .image-container-good {
+            display: flex;
+            gap: 1rem;
+            background-color: hsl(0 0% 100%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 3px solid hsl(160 84% 39%);
+        }
+
+        .image-item-good {
+            flex: 1 1 200px;
+            min-width: 0;
+            background-color: hsl(216 43% 97%);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            border: 2px solid hsl(160 84% 39% / 0.3);
+        }
+
+        .image-item-good .demo-image {
+            max-width: 100%;
+            height: auto;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 0.25rem;
+            object-fit: cover;
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .note {
+            font-size: 0.875rem;
+            color: hsl(220 9% 46%);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            font-size: 1rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        p {
+            margin: 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="highlight">
+            Scroll horizontally in the red boxes (broken) vs. the green boxes (fixed)!
+        </div>
+
+        <div class="demo-section">
+            <h2>Problem 1: Long Text Won't Wrap</h2>
+
+            <div class="label label-bad">❌ Without min-width: 0 (creates horizontal scroll)</div>
+            <div class="flex-container-bad">
+                <div class="flex-item-bad">
+                    <h3>Card 1</h3>
+                    <p>This card has normal content that fits nicely.</p>
+                </div>
+                <div class="flex-item-bad">
+                    <h3>Card 2</h3>
+                    <div class="long-text">
+                        ThisIsAReallyLongWordThatDoesntBreakAndCausesOverflowProblemsInFlexboxLayouts
+                    </div>
+                    <p class="note">The long word forces this card wider, breaking the layout!</p>
+                </div>
+                <div class="flex-item-bad">
+                    <h3>Card 3</h3>
+                    <p>This card also has normal content that should fit.</p>
+                </div>
+            </div>
+
+            <div class="label label-good" style="margin-top: 2rem;">✅ With min-width: 0 (text wraps properly)</div>
+            <div class="flex-container-good">
+                <div class="flex-item-good">
+                    <h3>Card 1</h3>
+                    <p>This card has normal content that fits nicely.</p>
+                </div>
+                <div class="flex-item-good">
+                    <h3>Card 2</h3>
+                    <div class="long-text">
+                        ThisIsAReallyLongWordThatDoesntBreakAndCausesOverflowProblemsInFlexboxLayouts
+                    </div>
+                    <p class="note">The long word now breaks properly and the layout stays intact!</p>
+                </div>
+                <div class="flex-item-good">
+                    <h3>Card 3</h3>
+                    <p>This card also has normal content that should fit.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Problem 2: Images Won't Shrink</h2>
+
+            <div class="label label-bad">❌ Without responsive image CSS (creates horizontal scroll)</div>
+            <div class="image-container-bad">
+                <div class="image-item-bad">
+                    <h3>Donut 1</h3>
+                    <img class="demo-image" src="../images/galaxy-glazed.webp" alt="Galaxy Glazed donut">
+                    <p class="note">Image is fixed at 400px width</p>
+                </div>
+                <div class="image-item-bad">
+                    <h3>Donut 2</h3>
+                    <img class="demo-image" src="../images/starlight-sprinkle.webp" alt="Starlight Sprinkle donut">
+                    <p class="note">Forces horizontal scroll!</p>
+                </div>
+                <div class="image-item-bad">
+                    <h3>Donut 3</h3>
+                    <img class="demo-image" src="../images/gluten-free-chocolate.webp" alt="Gluten Free Chocolate donut">
+                    <p class="note">Layout breaks on narrow screens</p>
+                </div>
+            </div>
+
+            <div class="label label-good" style="margin-top: 2rem;">✅ With max-width: 100% and height: auto (images
+                scale)</div>
+            <div class="image-container-good">
+                <div class="image-item-good">
+                    <h3>Donut 1</h3>
+                    <img class="demo-image" src="../images/galaxy-glazed.webp" alt="Galaxy Glazed donut">
+                    <p class="note">Image scales to fit container</p>
+                </div>
+                <div class="image-item-good">
+                    <h3>Donut 2</h3>
+                    <img class="demo-image" src="../images/starlight-sprinkle.webp" alt="Starlight Sprinkle donut">
+                    <p class="note">Maintains aspect ratio</p>
+                </div>
+                <div class="image-item-good">
+                    <h3>Donut 3</h3>
+                    <img class="demo-image" src="../images/gluten-free-chocolate.webp" alt="Gluten Free Chocolate donut">
+                    <p class="note">Layout stays responsive!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>How to prevent overflow:</h3>
+            <ul>
+                <li><strong>For text overflow:</strong> Add <code>min-width: 0</code> to flex items. By default, flex
+                    items won't shrink below their content size. This override allows them to shrink as needed.</li>
+                <li><strong>For image overflow:</strong> Use <code>max-width: 100%</code> and <code>height: auto</code>
+                    on images to make them scale down while maintaining aspect ratio.</li>
+                <li><strong>Why this happens:</strong> Flexbox tries to respect the intrinsic size of content. Setting
+                    <code>min-width: 0</code> tells it "you can shrink as small as you need to."
+                </li>
+                <li><strong>When to use:</strong> Anytime you have flex items with long text, code blocks, or images
+                    that might not fit in narrow containers.</li>
+            </ul>
+        </div>
+
+    </main>
+</body>
+
+</html>

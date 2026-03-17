@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Performance Comparison</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+            padding: 2rem;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: hsl(225 63% 10%);
+        }
+
+        .instructions {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            padding: 1rem;
+            background-color: hsl(0 0% 100%);
+            border-radius: 0.5rem;
+            border-left: 4px solid hsl(224 66% 33%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .demo-section {
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .demo-section h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .bad {
+            border-top: 4px solid hsl(0 79% 50%);
+        }
+
+        .good {
+            border-top: 4px solid hsl(160 84% 39%);
+        }
+
+        .animation-container {
+            position: relative;
+            height: 300px;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .moving-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: hsl(0 0% 100%);
+            font-weight: bold;
+            font-size: 2rem;
+        }
+
+        /* Bad animation - animates left property */
+        .bad-animation {
+            position: relative;
+        }
+
+        .bad-animation .moving-box {
+            position: absolute;
+            left: 0;
+            top: 100px;
+            animation: slide-bad 3s ease-in-out infinite;
+        }
+
+        @keyframes slide-bad {
+
+            0%,
+            100% {
+                left: 0;
+            }
+
+            50% {
+                left: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            @keyframes slide-bad {
+
+                0%,
+                100% {
+                    left: 0;
+                }
+
+                50% {
+                    left: 250px;
+                }
+            }
+        }
+
+        /* Good animation - animates transform */
+        .good-animation {
+            position: relative;
+        }
+
+        .good-animation .moving-box {
+            position: absolute;
+            left: 0;
+            top: 100px;
+            animation: slide-good 3s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes slide-good {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(400px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            @keyframes slide-good {
+
+                0%,
+                100% {
+                    transform: translateX(0);
+                }
+
+                50% {
+                    transform: translateX(250px);
+                }
+            }
+        }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: hsl(216 43% 97%);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .label {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            background-color: hsl(0 0% 100%);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Animation Performance Comparison</h1>
+
+    <div class="instructions">
+        <h3 style="margin-top: 0;">How to Test</h3>
+        <p><strong>On a desktop computer:</strong> The difference may be subtle. Open your browser's DevTools (F12), go
+            to the Performance tab, and record while both animations are running. Look for "layout" and "paint"
+            operations—the left animation will trigger more of these.</p>
+        <p><strong>On a mobile device:</strong> The difference will be much more noticeable, especially on budget
+            devices. The transform animation should feel smoother.</p>
+        <p><strong>Best test:</strong> Imagine having 10-20 of these boxes animating simultaneously. The performance
+            difference would compound dramatically.</p>
+    </div>
+
+    <div class="container">
+        <div class="demo-section bad">
+            <h2>❌ Poor Performance</h2>
+            <div class="animation-container bad-animation">
+                <div class="label">Animating: left</div>
+                <div class="moving-box">🍩</div>
+            </div>
+            <div class="explanation">
+                <strong>Why it's slow:</strong> Animating the <code>left</code> property forces the browser to
+                recalculate the layout on every frame. The browser has to figure out how this element's new position
+                affects every other element on the page, then repaint everything.
+            </div>
+        </div>
+
+        <div class="demo-section good">
+            <h2>✅ Good Performance</h2>
+            <div class="animation-container good-animation">
+                <div class="label">Animating: transform</div>
+                <div class="moving-box">🍩</div>
+            </div>
+            <div class="explanation">
+                <strong>Why it's fast:</strong> The <code>transform</code> property is handled by the GPU on a separate
+                layer. The browser doesn't need to recalculate layouts or repaint other elements—it just moves the
+                visual representation of this element.
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

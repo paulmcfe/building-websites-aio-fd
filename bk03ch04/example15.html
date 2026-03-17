@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <title>Card Layouts</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .card {
+            background-color: hsl(0 0% 100%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: hsl(220 9% 46%);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin: 0 0 1rem 0;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid hsl(220 14% 91%);
+        }
+
+        .price {
+            color: hsl(16 100% 60%);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .btn {
+            background-color: hsl(355 82% 56%);
+            color: hsl(0 0% 100%);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: background-color 200ms;
+        }
+
+        .btn:hover {
+            background-color: hsl(355 82% 46%);
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: hsl(291 63% 42% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem auto;
+            max-width: 1400px;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Example 13: Card Layouts</h1>
+        <p>This responsive card grid uses CSS Grid with <code>repeat(auto-fit, minmax(300px, 1fr))</code> to
+            automatically adjust the number of columns based on available space.</p>
+
+        <div class="highlight">
+            👉 Resize your browser window to watch the grid automatically adjust from 1 to 4+ columns!
+        </div>
+
+        <div class="grid">
+            <article class="card">
+                <div class="card-image"
+                    style="background: linear-gradient(135deg, hsl(291 63% 42%), hsl(224 66% 33%));">🍩</div>
+                <h3>Cosmic Cruller</h3>
+                <p>A twisted masterpiece glazed with stardust and dreams. Perfect for your morning coffee or afternoon
+                    snack.</p>
+                <div class="card-footer">
+                    <span class="price">$4.99</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image"
+                    style="background: linear-gradient(135deg, hsl(355 82% 56%), hsl(16 100% 60%));">🍩</div>
+                <h3>Rocket Red Velvet</h3>
+                <p>Classic red velvet cake donut with cream cheese frosting. Rich, moist, and absolutely delicious.</p>
+                <div class="card-footer">
+                    <span class="price">$3.99</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image"
+                    style="background: linear-gradient(135deg, hsl(224 66% 33%), hsl(291 63% 42%));">🍩</div>
+                <h3>Galaxy Glazed</h3>
+                <p>Our signature glaze with swirled colors and edible glitter. A true showstopper at any gathering.</p>
+                <div class="card-footer">
+                    <span class="price">$3.49</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image" style="background: linear-gradient(135deg, hsl(16 100% 60%), hsl(38 92% 50%));">
+                    🍩</div>
+                <h3>Meteor Munchkin</h3>
+                <p>Chocolate cake donut holes rolled in cinnamon sugar. Bite-sized perfection for sharing.</p>
+                <div class="card-footer">
+                    <span class="price">$2.99</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image"
+                    style="background: linear-gradient(135deg, hsl(291 63% 42%), hsl(355 82% 56%));">🍩</div>
+                <h3>Nebula Nutella</h3>
+                <p>Filled with hazelnut spread and topped with cosmic sprinkles. Chocolate lovers rejoice!</p>
+                <div class="card-footer">
+                    <span class="price">$4.49</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image"
+                    style="background: linear-gradient(135deg, hsl(224 66% 33%), hsl(160 84% 39%));">🍩</div>
+                <h3>Orbit Orange</h3>
+                <p>Fresh orange zest meets vanilla cream in this citrus delight. Bright and refreshing!</p>
+                <div class="card-footer">
+                    <span class="price">$3.99</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image" style="background: linear-gradient(135deg, hsl(38 92% 50%), hsl(355 82% 56%));">
+                    🍩</div>
+                <h3>Saturn Sprinkle</h3>
+                <p>Vanilla cake donut with rainbow sprinkles and vanilla glaze. A classic favorite for all ages.</p>
+                <div class="card-footer">
+                    <span class="price">$3.49</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-image"
+                    style="background: linear-gradient(135deg, hsl(160 84% 39%), hsl(224 66% 33%));">🍩</div>
+                <h3>Asteroid Apple Fritter</h3>
+                <p>Chunks of fresh apple in a cinnamon-spiced fritter. Warm, comforting, and utterly satisfying.</p>
+                <div class="card-footer">
+                    <span class="price">$4.49</span>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="info-box">
+            <h3>How the grid auto-adjusts:</h3>
+            <ul>
+                <li><strong>display: grid:</strong> Creates a grid layout container</li>
+                <li><strong>repeat(auto-fit, ...):</strong> Creates as many columns as will fit</li>
+                <li><strong>minmax(300px, 1fr):</strong> Each column is at least 300px but grows to fill available space
+                </li>
+                <li><strong>Result:</strong> On narrow screens (under 600px), you get 1 column. On medium screens
+                    (600-900px), you get 2 columns. On wider screens, 3-4 columns depending on width</li>
+                <li><strong>No media queries needed:</strong> The grid adapts automatically to any screen size</li>
+            </ul>
+        </div>
+
+    </main>
+</body>
+
+</html>

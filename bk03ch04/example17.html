@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Footer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: hsl(216 43% 97%);
+            color: hsl(218 17% 27%);
+        }
+
+        header {
+            background-color: hsl(225 63% 10%);
+            color: hsl(0 0% 100%);
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.75rem;
+            margin: 0;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .content-box {
+            background-color: hsl(0 0% 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px hsl(225 63% 10% / 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .content-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .content-box p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: hsl(16 100% 60%);
+            color: hsl(0 0% 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: hsl(291 63% 42%);
+            color: hsl(0 0% 100%);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 200ms;
+        }
+
+        .btn:hover {
+            background-color: hsl(291 63% 32%);
+        }
+
+        .btn.active {
+            background-color: hsl(224 66% 33%);
+        }
+
+        footer {
+            background-color: hsl(225 63% 10%);
+            color: hsl(216 43% 97%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: hsl(216 43% 97%);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: hsl(0 0% 100%);
+        }
+
+        .info-box {
+            background-color: hsl(160 84% 39% / 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: hsl(225 63% 10%);
+            margin-top: 0;
+        }
+
+        .info-box ul {
+            line-height: 1.8;
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .info-box code {
+            background-color: hsl(0 0% 100%);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        /* Hide extra content by default */
+        .extra-content {
+            display: none;
+        }
+
+        .extra-content.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Orbital Donuts - Sticky Footer Demo</h1>
+    </header>
+
+    <main>
+        <div class="highlight">
+            Toggle between short and long content to see how the footer always stays at the bottom!
+        </div>
+
+        <div class="toggle-buttons">
+            <button class="btn active" onclick="showShortContent()">Short Content</button>
+            <button class="btn" onclick="showLongContent()">Long Content</button>
+        </div>
+
+        <div class="info-box">
+            <h3>How the sticky footer works:</h3>
+            <ul>
+                <li><code>body</code> has <code>display: flex</code>, <code>flex-direction: column</code>, and
+                    <code>min-height: 100vh</code>
+                </li>
+                <li><code>main</code> has <code>flex: 1</code> which tells it to grow and fill available space</li>
+                <li>When content is short, main expands to push the footer to the bottom of the viewport</li>
+                <li>When content is long, the footer naturally sits below all the content</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>Welcome to Orbital Donuts</h2>
+            <p>Our mission is to bring you out-of-this-world donuts that are handcrafted daily with premium ingredients.
+            </p>
+            <p>Try toggling between short and long content using the buttons above. Notice how the footer always stays
+                at the bottom of the page!</p>
+        </div>
+
+        <div class="extra-content" id="extraContent">
+            <div class="content-box">
+                <h2>Our Story</h2>
+                <p>Founded in 1957 by pastry chef Paul Keaton, Orbital Donuts was born from a passion for combining
+                    traditional baking techniques with innovative flavor profiles inspired by the cosmos.</p>
+                <p>Each morning, our team of dedicated bakers arrives before dawn to prepare every donut with care and
+                    precision. We believe in using only the finest ingredients, sourced from local farms and specialty
+                    suppliers around the world.</p>
+            </div>
+
+            <div class="content-box">
+                <h2>Our Donuts</h2>
+                <p>From classic glazed to our signature Cosmic Cruller, every donut tells a story. We're constantly
+                    experimenting with new flavors and techniques, pushing the boundaries of what a donut can be.</p>
+                <p>Our test kitchen is a playground for creativity, where classic recipes meet contemporary innovation.
+                    Whether you prefer something traditional or adventurous, we have a donut for every taste.</p>
+            </div>
+
+            <div class="content-box">
+                <h2>Community</h2>
+                <p>We're proud to be more than just a donut shop. Orbital Donuts is committed to making a positive
+                    impact in our community through fundraisers, job training programs, and partnerships with local
+                    organizations.</p>
+                <p>Thank you for being part of the Orbital Donuts family. Your support helps us continue to create
+                    amazing donuts and give back to the community we love.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Orbital Donuts</p>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        function showShortContent() {
+            document.getElementById('extraContent').classList.remove('show');
+            document.querySelectorAll('.btn')[0].classList.add('active');
+            document.querySelectorAll('.btn')[1].classList.remove('active');
+        }
+
+        function showLongContent() {
+            document.getElementById('extraContent').classList.add('show');
+            document.querySelectorAll('.btn')[0].classList.remove('active');
+            document.querySelectorAll('.btn')[1].classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common array methods</title>
+</head>
+
+<body>
+    <h1>Common array methods</h1>
+    <p>Open your browser's console to see the results!</p>
+    <script>
+        const prices = [3.50, 4.25, 3.75];
+        let total = 0;
+
+        prices.forEach(function (price) {
+            total = total + price;
+        });
+
+        console.log(`Order total: $${total}`);  // "Order total: $11.5"
+    </script>
+</body>
+
+</html>
