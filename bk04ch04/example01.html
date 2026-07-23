@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducing async and await</title>
+</head>
+
+<body>
+    <h1>Introducing async and await</h1>
+    <p>Check your browser's Console for the results.</p>
+    <script>
+        async function loadTextFile() {
+            const response = await fetch("asynchronous-js-history.txt");
+            const text = await response.text();
+            console.log(text);
+        }
+        loadTextFile();
+    </script>
+</body>
+
+</html>

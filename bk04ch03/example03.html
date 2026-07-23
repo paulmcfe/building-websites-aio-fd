@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blocking submission when fields are invalid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="/images/orbital-donuts-logo.webp" alt="Orbital Donuts logo" height="35" width="103">
+        </a>
+    </header>
+
+    <main>
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you! Whether you have a question about our donuts, want to discuss catering options,
+            or just want to say hello, feel free to reach out.</p>
+
+        <section>
+            <h3>Send Us a Message</h3>
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <label for="name">Your Name:
+                    <span class="field-error" id="name-error"></span>
+                </label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Your Email:
+                    <span class="field-error" id="email-error"></span>
+                </label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Your Phone (optional):</label>
+                <input type="tel" id="phone" name="phone" placeholder="555-123-4567">
+
+                <label for="subject">Subject:
+                    <span class="field-error" id="subject-error"></span>
+                </label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="message">Your Message:
+                    <span class="field-error" id="message-error"></span>
+                </label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <!-- Honeypot field to prevent spam -->
+                <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+    <script>
+        function showError(span, message) {
+            span.textContent = message;
+            span.style.display = 'inline-block';
+        }
+
+        function clearError(span) {
+            span.textContent = '';
+            span.style.display = 'none';
+        }
+
+        const formFields = {
+            name: {
+                selector: '#name',
+                errorSelector: '#name-error',
+                validate(val) {
+                    if (val === '') return 'Please enter your name.';
+                    if (val.length < 2) return 'Name must be at least 2 characters.';
+                    return '';
+                }
+            },
+            email: {
+                selector: '#email',
+                errorSelector: '#email-error',
+                validate(val, el) {
+                    if (val === '') return 'Please enter your email.';
+                    if (!el.validity.valid) return `That doesn't look like a valid email.`;
+                    return '';
+                }
+            },
+            subject: {
+                selector: '#subject',
+                errorSelector: '#subject-error',
+                validate(val) {
+                    if (val === '') return 'Please enter a subject.';
+                    return '';
+                }
+            },
+            message: {
+                selector: '#message',
+                errorSelector: '#message-error',
+                validate(val) {
+                    if (val === '') return 'Please enter your message.';
+                    return '';
+                }
+            }
+        };
+
+        Object.values(formFields).forEach(function (field) {
+            const el = document.querySelector(field.selector);
+            const errorEl = document.querySelector(field.errorSelector);
+
+            el.addEventListener('input', function () {
+                const msg = field.validate(el.value.trim(), el);
+                if (msg) {
+                    showError(errorEl, msg);
+                } else {
+                    clearError(errorEl);
+                }
+            });
+        });
+
+        document.querySelector('#contact-form').addEventListener(
+            'submit', function (event) {
+                let hasErrors = false;
+
+                Object.values(formFields).forEach(function (field) {
+                    const el = document.querySelector(field.selector);
+                    const errorEl = document.querySelector(field.errorSelector);
+                    const msg = field.validate(el.value.trim(), el);
+
+                    if (msg) {
+                        showError(errorEl, msg);
+                        hasErrors = true;
+                    }
+                });
+
+                if (hasErrors) {
+                    event.preventDefault();
+                }
+            }
+        );
+
+
+    </script>
+</body>
+
+</html>

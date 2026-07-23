@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validating a single field</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .field-error {
+            display: none;
+            color: hsl(0 79% 50%);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="/images/orbital-donuts-logo.webp" alt="Orbital Donuts logo" height="35" width="103">
+        </a>
+    </header>
+    <main>
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you! Whether you have a question about our donuts, want to discuss catering
+            options, or just want to say hello, feel free to reach out.</p>
+
+        <section>
+            <h3>Send Us a Message</h3>
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <label for="email">Your Email:
+                    <span class="field-error" id="email-error"></span>
+                </label>
+                <input type="email" id="email" name="email" required>
+                <button type="submit" disabled>Send Message</button>
+            </form>
+        </section>
+    </main>
+    <script>
+        function showError(span, message) {
+            span.textContent = message;
+            span.style.display = 'inline-block';
+        }
+
+        function clearError(span) {
+            span.textContent = '';
+            span.style.display = 'none';
+        }
+
+        const emailField = document.querySelector('#email');
+        const emailError = document.querySelector('#email-error');
+
+        emailField.addEventListener('input', function () {
+            const value = emailField.value.trim();
+
+            if (value === '') {
+                showError(emailError, "Please enter your email address.");
+            } else if (!emailField.validity.valid) {
+                showError(emailError, `That doesn't look like a valid email 
+                    address.`);
+            } else {
+                clearError(emailError);
+            }
+        });
+
+    </script>
+</body>
+
+</html>

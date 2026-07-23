@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building the weather fetch</title>
+</head>
+
+<body>
+    <h1>Building the weather fetch</h1>
+    <p id="weather-banner"></p>
+    <script>
+        const WEATHER_URL =
+            "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=44.04&longitude=-123.02" +
+            "&current=temperature_2m,weather_code" +
+            "&temperature_unit=fahrenheit";
+
+        function describeWeather(code) {
+            if (code === 0) { return "Clear skies"; }
+            if (code <= 3) { return "Partly cloudy"; }
+            if (code <= 48) { return "Foggy"; }
+            if (code <= 65) { return "Rainy"; }
+            if (code <= 77) { return "Snowy"; }
+            return "Stormy";
+        }
+
+        async function fetchWeather() {
+            const response = await fetch(WEATHER_URL);
+            if (!response.ok) {
+                throw new Error("Weather data unavailable.");
+            }
+            const data = await response.json();
+            console.log(data);
+            const temp = data.current.temperature_2m;
+            const code = data.current.weather_code;
+            return { temp, description: describeWeather(code) };
+        }
+
+        async function showWeather() {
+            const banner = document.querySelector("#weather-banner");
+            const weather = await fetchWeather();
+            banner.textContent =
+                weather.description + " — " + weather.temp + "°F";
+        }
+
+        showWeather();
+
+    </script>
+</body>
+
+</html>

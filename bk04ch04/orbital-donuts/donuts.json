@@ -1,0 +1,167 @@
+[
+    {
+        "name": "Galaxy Glazed",
+        "description": "Our signature glaze with swirled cosmic colors and edible glitter. A customer favorite since day one!",
+        "price": 3.49,
+        "category": "classic",
+        "image": "galaxy-glazed.webp",
+        "alt": "Classic glazed donut with purple and blue galaxy pattern and edible glitter",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Contains gluten. Made in a shared kitchen."
+    },
+    {
+        "name": "Moonlight Maple Bar",
+        "description": "Classic maple bar topped with real maple frosting. Simple, delicious, perfect.",
+        "price": 3.49,
+        "category": "classic",
+        "image": "moonlight-maple-bar.webp",
+        "alt": "Long rectangular donut with creamy maple frosting",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Contains gluten. Made in a shared kitchen."
+    },
+    {
+        "name": "Starlight Sprinkle",
+        "description": "Vanilla frosted donut covered in star-shaped sprinkles. Kids love it, adults do too!",
+        "price": 3.49,
+        "category": "classic",
+        "image": "starlight-sprinkle.webp",
+        "alt": "Round donut with vanilla frosting and colorful star-shaped sprinkles",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Sprinkles may contain artificial dyes. Made in a shared kitchen."
+    },
+    {
+        "name": "Orbit Original",
+        "description": "Our classic old-fashioned cake donut. No frills, just pure donut perfection.",
+        "price": 2.99,
+        "category": "classic",
+        "image": "orbit-original.webp",
+        "alt": "Plain cake donut with light golden brown exterior",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Contains gluten. Made in a shared kitchen."
+    },
+    {
+        "name": "Cosmic Cruller",
+        "description": "A twisted masterpiece glazed with our signature galaxy glaze and topped with edible stars.",
+        "price": 4.99,
+        "category": "specialty",
+        "image": "cosmic-cruller.webp",
+        "alt": "Twisted cruller with purple and blue galaxy glaze and edible stars",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Contains gluten. Made in a shared kitchen."
+    },
+    {
+        "name": "Rocket Red Velvet",
+        "description": "Classic red velvet cake donut with tangy cream cheese frosting. Houston, we have a winner!",
+        "price": 3.99,
+        "category": "specialty",
+        "image": "rocket-red-velvet.webp",
+        "alt": "Red velvet donut with cream cheese frosting and red sprinkles",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Cream cheese frosting contains dairy. Made in a shared kitchen."
+    },
+    {
+        "name": "Nebula Nutella",
+        "description": "Chocolate cake donut filled with creamy Nutella and topped with crushed hazelnuts.",
+        "price": 4.49,
+        "category": "specialty",
+        "image": "nebula-nutella.webp",
+        "alt": "Chocolate donut filled with Nutella and topped with hazelnuts",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Hazelnuts",
+            "Soy"
+        ],
+        "allergy-note": "Made in a facility that also processes peanuts."
+    },
+    {
+        "name": "Asteroid Almond",
+        "description": "Almond cake donut with almond glaze and toasted sliced almonds. Nutty and nice!",
+        "price": 3.99,
+        "category": "specialty",
+        "image": "asteroid-almond.webp",
+        "alt": "Almond-flavored donut with sliced almonds and white glaze",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Almonds",
+            "Soy"
+        ],
+        "allergy-note": "Contains tree nuts. Made in a facility that also processes peanuts."
+    },
+    {
+        "name": "Meteor Munchkin",
+        "description": "Chocolate cake donut holes rolled in cinnamon sugar. Perfect for sharing, or not!",
+        "price": 2.99,
+        "price-suffix": " (dozen)",
+        "category": "specialty",
+        "image": "meteor-munchkin.webp",
+        "alt": "Chocolate donut holes coated in chocolate and cinnamon",
+        "allergens": [
+            "Wheat",
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Contains gluten. Made in a shared kitchen."
+    },
+    {
+        "name": "Vegan Vanilla Orbit",
+        "description": "Delicious vegan donut with vanilla glaze. You won't believe it's dairy-free and egg-free!",
+        "price": 4.49,
+        "category": "dietary",
+        "image": "vegan-vanilla-orbit.webp",
+        "alt": "Light golden donut with vanilla glaze",
+        "allergens": [
+            "Wheat",
+            "Soy"
+        ],
+        "allergy-note": "Vegan and dairy-free. No nut ingredients."
+    },
+    {
+        "name": "Gluten-Free Chocolate Galaxy",
+        "description": "Rich chocolate donut made with gluten-free flour. Just as delicious as the original!",
+        "price": 4.49,
+        "category": "dietary",
+        "image": "gluten-free-chocolate.webp",
+        "alt": "Chocolate donut with chocolate glaze and galaxy pattern",
+        "allergens": [
+            "Eggs",
+            "Milk",
+            "Soy"
+        ],
+        "allergy-note": "Made with gluten-free flour, but prepared in a shared kitchen. Not suitable for celiac disease."
+    }
+]

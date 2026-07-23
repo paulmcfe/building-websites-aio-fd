@@ -1,0 +1,991 @@
+/* ===========================================
+   Orbital Donuts - Main Stylesheet
+   Based on Design Specification v2.0
+   =========================================== */
+
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    /* Primary Colors */
+    --color-rocket-red: hsl(355 82% 56%);
+    --color-space-navy: hsl(225 63% 10%);
+    --color-mars-orange: hsl(16 100% 60%);
+
+    /* Secondary Colors */
+    --color-galaxy-purple: hsl(291 63% 42%);
+    --color-cosmic-blue: hsl(224 66% 33%);
+
+    /* Neutrals */
+    --color-moonlight: hsl(0 0% 100%);
+    --color-stardust: hsl(216 43% 97%);
+    --color-nebula-light: hsl(220 14% 91%);
+    --color-asteroid-gray: hsl(220 9% 46%);
+    --color-meteor-dark: hsl(218 17% 27%);
+
+    /* Functional Colors */
+    --color-success: hsl(160 84% 39%);
+    --color-warning: hsl(38 92% 50%);
+    --color-error: hsl(0 79% 50%);
+
+    /* Spacing Scale */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+
+    /* Design Tokens */
+    --space-donut: 1.5rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-full: 50%;
+
+    /* Shadows */
+    --shadow-card: 0 2px 8px hsl(225 63% 10% / 0.1);
+    --shadow-hover: 0 4px 16px hsl(225 63% 10% / 0.15);
+
+    /* Color scheme */
+    color-scheme: light dark;
+}
+
+/* ===========================================
+   Dark Mode
+   =========================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Primary Colors - slightly adjusted for dark mode */
+        --color-rocket-red: hsl(355 82% 60%);
+        --color-mars-orange: hsl(16 100% 65%);
+
+        /* Secondary Colors - brighter for dark backgrounds */
+        --color-galaxy-purple: hsl(291 63% 55%);
+        --color-cosmic-blue: hsl(224 66% 60%);
+
+        /* Neutrals - inverted for dark mode */
+        --color-moonlight: hsl(225 20% 12%);
+        --color-stardust: hsl(225 25% 8%);
+        --color-nebula-light: hsl(220 15% 20%);
+        --color-asteroid-gray: hsl(220 9% 60%);
+        --color-meteor-dark: hsl(216 20% 90%);
+
+        /* Shadows - more pronounced for dark mode */
+        --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.3);
+        --shadow-hover: 0 4px 16px hsl(0 0% 0% / 0.4);
+    }
+
+    /* Adjust disabled button for dark mode */
+    button:disabled {
+        background-color: hsl(220 15% 25%);
+        color: hsl(220 9% 50%);
+    }
+
+    /* Form inputs in dark mode */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="url"],
+    select,
+    textarea {
+        background-color: hsl(225 20% 15%);
+        border-color: hsl(220 15% 25%);
+        color: hsl(216 20% 90%);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: hsl(220 9% 50%);
+    }
+
+    /* Fieldset borders */
+    fieldset {
+        border-color: hsl(220 15% 25%);
+    }
+
+    /* Reduce image brightness slightly in dark mode */
+    img {
+        filter: brightness(0.75);
+    }
+
+    /* Footer adjustments - keep dark but adjust contrast */
+    footer {
+        background-color: hsl(225 63% 6%);
+    }
+
+    /* Secondary button adjustments */
+    .button-secondary {
+        border-color: hsl(224 66% 60%);
+        color: hsl(224 66% 70%);
+    }
+
+    .button-secondary:hover {
+        background-color: hsl(224 66% 60% / 0.15);
+    }
+
+    /* Hero text should stay light on background images */
+    .hero-content,
+    .hero-content h1,
+    .hero-content p {
+        color: hsl(220 20% 92%);
+    }
+}
+
+/* ===========================================
+   Base Typography
+   =========================================== */
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-meteor-dark);
+    background-color: var(--color-stardust);
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Orbitron', sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin: 0 0 var(--space-md) 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--color-moonlight);
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-meteor-dark);
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-meteor-dark);
+}
+
+h4 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-meteor-dark);
+}
+
+p {
+    margin: 0 0 var(--space-md) 0;
+}
+
+a {
+    color: var(--color-cosmic-blue);
+    text-decoration: underline;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+ul,
+ol {
+    margin: 0 0 var(--space-md) 0;
+    padding-left: var(--space-lg);
+}
+
+li {
+    margin-bottom: var(--space-sm);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===========================================
+   Header
+   =========================================== */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-stardust);
+    border-bottom: 1px solid var(--color-nebula-light);
+    padding: var(--space-sm) var(--space-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .logo img {
+    max-height: 2.5rem;
+    display: block;
+}
+
+/* Navigation - hamburger menu on mobile */
+.nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: hsl(225 63% 10%);
+    margin: 3px 0;
+}
+
+.nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: none;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+header nav {
+    display: none;
+    width: 100%;
+    background-color: hsl(0 0% 100%);
+    border-top: 1px solid hsl(220 14% 91%);
+}
+
+/* Revealed when JavaScript adds is-open */
+header nav.is-open {
+    display: block;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header nav a {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    color: hsl(225 63% 10%);
+    text-decoration: none;
+    border-bottom: 1px solid hsl(220 14% 91%);
+}
+
+header nav a:hover {
+    background-color: hsl(216 43% 97%);
+}
+
+/* Cart button - mobile */
+.cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-meteor-dark);
+    text-decoration: none;
+}
+
+.cart-button:hover {
+    color: var(--color-cosmic-blue);
+}
+
+/* Order Now button - hidden on mobile, shown on desktop */
+.order-button {
+    display: none;
+    background-color: var(--color-rocket-red);
+    color: var(--color-moonlight);
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: color, background-color 200ms ease-out;
+}
+
+.order-button:hover {
+    background-color: hsl(355 82% 46%);
+    color: var(--color-moonlight);
+}
+
+/* Floating Order Now button - mobile only */
+.floating-order-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: var(--color-rocket-red);
+    color: var(--color-moonlight);
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 12px hsl(225 63% 10% / 0.3);
+    z-index: 100;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.625rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.floating-order-button:hover {
+    background-color: hsl(355 82% 46%);
+    color: var(--color-moonlight);
+}
+
+/* ===========================================
+   Main Content
+   =========================================== */
+
+main {
+    padding: var(--space-xl) var(--space-md);
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
+main>h2 {
+    margin-bottom: var(--space-lg);
+}
+
+section {
+    margin-bottom: var(--space-2xl);
+}
+
+section h3 {
+    margin-bottom: var(--space-md);
+}
+
+/* ===========================================
+   Donut Cards
+   =========================================== */
+
+.donut-grid-wrapper {
+    container-type: inline-size;
+}
+
+.donut-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
+@container (min-width: 30em) {
+    .donut-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container (min-width: 45em) {
+    .donut-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+article {
+    position: relative;
+    background-color: var(--color-moonlight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-md);
+}
+
+article img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+article h3,
+article h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 500;
+    color: var(--color-meteor-dark);
+    margin: var(--space-sm) 0 0 0;
+}
+
+article p {
+    color: var(--color-asteroid-gray);
+    line-height: 1.6;
+    margin: var(--space-sm) 0 0 0;
+}
+
+article p strong {
+    color: var(--color-meteor-dark);
+    font-size: 1.25rem;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-0.5rem);
+    }
+}
+
+.featured-donut {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ===========================================
+   Buttons
+   =========================================== */
+
+button,
+.button {
+    display: inline-block;
+    background-color: var(--color-rocket-red);
+    color: var(--color-moonlight);
+    text-align: center;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 hsl(355 82% 46%);
+}
+
+button:hover,
+.button:hover {
+    background-color: hsl(355 82% 46%);
+    box-shadow: 0 4px 0 hsl(355 82% 36%);
+}
+
+button:active,
+.button:active {
+    background-color: hsl(355 82% 41%);
+    box-shadow: inset 0 2px 4px hsl(355 82% 30%);
+}
+
+button:focus,
+.button:focus {
+    outline: 3px solid var(--color-cosmic-blue);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    background-color: var(--color-nebula-light);
+    color: var(--color-asteroid-gray);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Secondary Button */
+.button-secondary {
+    background-color: transparent;
+    color: var(--color-cosmic-blue);
+    border: 2px solid var(--color-cosmic-blue);
+    box-shadow: none;
+}
+
+.button-secondary:hover {
+    background-color: hsl(224 66% 33% / 0.1);
+    box-shadow: none;
+}
+
+.allergen-btn {
+    position: absolute;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    background-color: hsl(160 84% 22%);
+    font-size: 0.7rem;
+    padding: 0.2rem;
+    box-shadow: 0 2px 0 hsl(160 84% 14%);
+    border-radius: 50%;
+    max-width: 3.5rem;
+    min-height: 3.5rem;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: normal;
+}
+
+/* ===========================================
+   Forms
+   =========================================== */
+
+form {
+    max-width: 40rem;
+}
+
+label {
+    display: block;
+    color: var(--color-meteor-dark);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--color-meteor-dark);
+    background-color: var(--color-moonlight);
+    border: 1px solid var(--color-nebula-light);
+    border-radius: var(--radius-sm);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-cosmic-blue);
+    border-width: 2px;
+    outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-asteroid-gray);
+    font-style: italic;
+}
+
+fieldset {
+    border: 1px solid var(--color-nebula-light);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+legend {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--color-meteor-dark);
+    padding: 0 var(--space-sm);
+}
+
+/* Checkboxes and Radio Buttons */
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: var(--space-sm);
+    vertical-align: middle;
+}
+
+input[type="checkbox"]+label,
+input[type="radio"]+label {
+    display: inline;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+form button[type="submit"] {
+    margin-top: var(--space-lg);
+}
+
+/* Form Validation Error Span */
+.field-error {
+    display: none;
+    color: hsl(0 79% 50%);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+#confirmation {
+    margin-top: 1rem;
+    color: var(--color-success);
+}
+
+/* ===========================================
+   Footer
+   =========================================== */
+
+footer {
+    background-color: var(--color-space-navy);
+    color: var(--color-stardust);
+    padding: var(--space-2xl) var(--space-md);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+}
+
+footer h3 {
+    font-size: 1.125rem;
+    color: var(--color-moonlight);
+    margin-bottom: var(--space-md);
+}
+
+footer a {
+    color: var(--color-stardust);
+}
+
+footer a:hover {
+    color: var(--color-moonlight);
+}
+
+footer nav {
+    margin: 0;
+}
+
+footer nav div {
+    margin-bottom: var(--space-sm);
+}
+
+footer>p {
+    color: var(--color-asteroid-gray);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-top: var(--space-xl);
+    margin-bottom: 0;
+}
+
+/* ===========================================
+   Modal
+   =========================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: hsl(225 63% 10% / 0.65);
+    z-index: 100;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: hsl(0 0% 100%);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    width: min(90vw, 480px);
+    z-index: 101;
+}
+
+.modal-overlay.is-visible,
+.modal.is-visible {
+    display: block;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: hsl(220 9% 46%);
+    line-height: 1;
+}
+
+.modal-subtitle {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: hsl(220 9% 46%);
+    margin-top: -0.5rem;
+}
+
+/* ===========================================
+   Utility Classes
+   =========================================== */
+
+.price {
+    color: var(--color-meteor-dark);
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-small {
+    font-size: 0.875rem;
+}
+
+/* ===========================================
+   Tab Panel
+   =========================================== */
+
+.tab-buttons {
+    display: flex;
+    border-bottom: 2px solid var(--color-nebula-light);
+    margin-bottom: var(--space-lg);
+}
+
+.tab-btn {
+    background: transparent;
+    color: var(--color-asteroid-gray);
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: -2px;
+    font-size: 0.875rem;
+}
+
+.tab-btn:hover {
+    background: transparent;
+    color: var(--color-cosmic-blue);
+    box-shadow: none;
+}
+
+.tab-btn.active {
+    background: transparent;
+    color: var(--color-cosmic-blue);
+    border-bottom-color: var(--color-cosmic-blue);
+    box-shadow: none;
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* ===========================================
+   Page-Specific Styles
+   =========================================== */
+
+/* Hero Section (Homepage) - Mobile first */
+.hero {
+    background-image: url('/images/hero-mobile.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 500px;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.hero-content {
+    color: var(--color-moonlight);
+}
+
+.hero-content h1 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-md);
+    text-shadow: 0 2px 4px hsl(225 63% 10% / 0.5);
+}
+
+.hero-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-lg);
+}
+
+/* Interior page heroes - Mobile first */
+.hero-location {
+    background-image: url('/images/location-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.hero-menu {
+    background-image: url('/images/menu-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.hero-catering {
+    background-image: url('/images/catering-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.hero-about {
+    background-image: url('/images/about-hero-mobile.webp');
+    min-height: 200px;
+    padding: var(--space-xl) var(--space-md);
+}
+
+/* About Section on Homepage */
+.about-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
+.about-preview img {
+    border-radius: var(--radius-md);
+}
+
+/* ===========================================
+   Media Queries - Desktop Layout
+   =========================================== */
+
+@media (min-width: 48em) {
+
+    /* Header - desktop layout */
+    header {
+        flex-wrap: nowrap;
+        padding: var(--space-md);
+    }
+
+    header .logo img {
+        max-height: 3rem;
+    }
+
+    /* Nav on same row on desktop */
+    header nav {
+        order: 0;
+        width: auto;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        padding-top: 0;
+    }
+
+    header nav ul {
+        flex-wrap: nowrap;
+    }
+
+    header nav a {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    /* Hide hamburger menu on wide screens */
+    .nav-toggle {
+        display: none;
+    }
+
+    /* Display menu links on wide screens*/
+    header nav {
+        display: block;
+    }
+
+    header nav {
+        order: 3;
+        width: 100%;
+        padding-top: var(--space-sm);
+    }
+
+    header nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+    }
+
+    header nav li {
+        margin: 0;
+    }
+
+    header nav a {
+        display: inline-block;
+        color: var(--color-meteor-dark);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0.25rem 0.5rem;
+        border-bottom: 2px solid transparent;
+        transition: color, border-bottom-color 200ms ease-out;
+    }
+
+    header nav a:hover {
+        color: var(--color-cosmic-blue);
+        border-bottom-color: var(--color-cosmic-blue);
+    }
+
+    /* Hide cart button on desktop (Order Now button replaces it) */
+    .cart-button {
+        display: none;
+    }
+
+    /* Show Order Now button on desktop */
+    .order-button {
+        display: inline-block;
+    }
+
+    /* Hide floating button on desktop */
+    .floating-order-button {
+        display: none;
+    }
+
+    /* Hero - larger with desktop image */
+    .hero {
+        background-image: url('/images/hero-desktop.webp');
+        min-height: 400px;
+        padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .hero-content {
+        max-width: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.125rem;
+    }
+
+    /* Interior page heroes - desktop images */
+    .hero-location {
+        background-image: url('/images/location-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .hero-menu {
+        background-image: url('/images/menu-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .hero-catering {
+        background-image: url('/images/catering-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .hero-about {
+        background-image: url('/images/about-hero-desktop.webp');
+        min-height: 300px;
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    /* About preview - 2 columns */
+    .about-preview {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    /* Footer - 3 columns */
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 60rem;
+        margin: 0 auto;
+    }
+}

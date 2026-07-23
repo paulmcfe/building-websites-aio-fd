@@ -1,0 +1,143 @@
+A Brief History of Asynchronous JavaScript
+===========================================
+
+JavaScript has always run in a single-threaded environment, meaning it can only do
+one thing at a time. When JavaScript needs to do something time-consuming (fetching
+data from a server, reading a file, waiting for a timer to expire), it can't just
+freeze everything and wait. Your browser would hang, your page would go unresponsive,
+and your users would leave. Not good!
+
+Over the years, JavaScript developers have tackled this problem in three main ways,
+each a significant improvement over the last.
+
+ERA 1: CALLBACKS (The Wild West Years, roughly 2000-2015)
+----------------------------------------------------------
+
+The original solution to the async problem was the callback, a function that you
+hand off to another function and say, "When you're done doing your thing, call this
+function with the result."
+
+Here's a classic example using setTimeout(), which waits a specified number of
+milliseconds and then runs a function:
+
+    setTimeout(function() {
+        console.log("The timer has expired!");
+    }, 2000);
+
+    console.log("This runs immediately.");
+
+When you run this code, "This runs immediately." appears right away, and then two
+seconds later, "The timer has expired!" shows up. The function passed to setTimeout()
+is the callback; it gets "called back" when the timer finishes. JavaScript doesn't
+just sit there waiting for those two seconds to tick by; it carries on doing other
+things, and the callback runs when it's time.
+
+Callbacks were clever, but they had a serious problem that developers began calling
+"callback hell" (also memorably nicknamed "the pyramid of doom"). The issue arose when
+you needed to do several async operations in sequence, each one depending on the
+result of the previous one. For example, imagine fetching a user's data, then fetching
+their preferences, then fetching their order history:
+
+    getUser(userId, function(user) {
+        getPreferences(user.id, function(prefs) {
+            getOrderHistory(user.id, function(orders) {
+                getOrderDetails(orders[0].id, function(details) {
+                    // Finally! Now do something with the data.
+                    // But look at this indentation...
+                });
+            });
+        });
+    });
+
+Each callback nested inside the previous one, creating a triangle shape that drifted
+ever further to the right. The code became hard to read, difficult to debug, and a
+nightmare to maintain. As web applications grew more ambitious, callback hell became
+a genuine crisis. Something had to change.
+
+ERA 2: PROMISES (The Rescue Arrives, ES2015/2016)
+--------------------------------------------------
+
+JavaScript's ES2015 update (also called ES6) introduced Promises, and the JavaScript
+community let out a collective sigh of relief. A Promise is an object that represents
+the eventual result of an asynchronous operation. Think of it like a restaurant receipt
+for a takeout order: you don't have the food yet, but you have a promise that you'll
+get it, and you know it'll either be delivered successfully or they'll call to say
+there was a problem.
+
+A Promise exists in one of three states:
+
+    * Pending: The operation is still in progress.
+    * Fulfilled: The operation finished successfully.
+    * Rejected: The operation failed.
+
+The real game-changer was the .then() method, which let you chain async operations
+in a flat, readable way instead of nesting them like a pyramid. Here's that same
+sequence of operations written with Promises:
+
+    getUser(userId)
+        .then(function(user) {
+            return getPreferences(user.id);
+        })
+        .then(function(prefs) {
+            return getOrderHistory(prefs.userId);
+        })
+        .then(function(orders) {
+            return getOrderDetails(orders[0].id);
+        })
+        .then(function(details) {
+            // Do something with the data.
+        })
+        .catch(function(error) {
+            console.log("Something went wrong: " + error.message);
+        });
+
+Much better! The code reads from top to bottom like a sensible sequence of steps.
+The .catch() at the end is another Promises superpower because it handles any error that
+occurs anywhere in the chain, rather than forcing you to handle errors separately
+inside every nested callback.
+
+Promises were a major leap forward. But experienced developers looked at all those
+.then() calls and thought: "We can do better."
+
+ERA 3: ASYNC/AWAIT (The Modern Age, ES2017)
+--------------------------------------------
+
+The ES2017 update introduced the async and await keywords, which are widely considered
+the cleanest, most readable way to handle asynchronous code yet invented. Here's the
+thing about async/await: it doesn't replace Promises. It's actually built on top of
+them. What it does is let you write async code that looks and reads almost exactly
+like regular synchronous code.
+
+The async keyword goes before a function declaration and tells JavaScript: "This
+function contains asynchronous operations." The await keyword goes before a Promise
+and tells JavaScript: "Pause here until this Promise resolves, but don't block
+anything else while you wait." (Remember our single-threaded server: they can
+handle other tables while waiting for the steak.)
+
+Here's that same sequence of operations, this time using async/await:
+
+    async function loadUserData(userId) {
+        try {
+            const user = await getUser(userId);
+            const prefs = await getPreferences(user.id);
+            const orders = await getOrderHistory(user.id);
+            const details = await getOrderDetails(orders[0].id);
+
+            // Do something with the data.
+        } catch (error) {
+            console.log("Something went wrong: " + error.message);
+        }
+    }
+
+Look at that. It reads just like a simple, step-by-step list of instructions. The
+try/catch block handles errors in the familiar way that synchronous code always has.
+It's clean, it's intuitive, and it's what you'll be writing throughout this book
+when JavaScript needs to do something that takes time.
+
+THE ROAD AHEAD
+--------------
+
+This evolution -- from callbacks to Promises to async/await -- is one of the great
+quality-of-life improvement stories in programming history. Code that once looked
+like an abstract art installation of nested curly braces can now be written in a
+clean, linear style that even a brand-new JavaScript developer can follow.
